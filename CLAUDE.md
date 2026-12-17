@@ -48,12 +48,19 @@ client ou d'employeur, aucune information tirée d'un outil professionnel.
 1. Lire le prompt indiqué dans le message utilisateur.
 2. Effectuer les recherches web (maximum défini par le prompt du topic ;
    à défaut 10 par run).
-3. Écrire le résultat dans `docs/output/<YYYY-MM-DD>_<topic>.md`.
-4. Mettre à jour `docs/index.md` en ajoutant en tête une ligne :
-   `- [YYYY-MM-DD — <topic>](output/<YYYY-MM-DD>_<topic>.md)`
-5. Committer et pousser sur `claude/veille-<YYYY-MM-DD>-<topic>`.
-6. Ouvrir une Pull Request vers `main` avec titre
-   `Veille <topic> du <YYYY-MM-DD>`.
+3. Écrire le résultat dans `docs/output/<YYYY-MM-DD>_<topic>.md`, avec la
+   date fournie dans le message utilisateur.
+4. S'arrêter là. Ne modifier aucun autre fichier : la ligne de
+   `docs/index.md`, le commit et la publication sont faits par le script
+   qui lance l'exécution. Aucune commande shell et aucun connecteur ne sont
+   disponibles ; si un prompt mentionne une branche, une Pull Request ou le
+   connecteur Pappers, ignorer cette étape et le noter dans l'Audit.
+
+## Environnement d'exécution
+Les veilles tournent sur un serveur, sans le proxy de sortie des anciennes
+routines : un fetch direct peut réussir là où les prompts annoncent un
+blocage. La règle reste la même : une tentative par domaine et par run, jamais
+les domaines de la liste « ne jamais fetcher », échec noté dans l'Audit.
 
 ## Déduplication anti-doublons (étape obligatoire)
 
@@ -117,7 +124,7 @@ du <YYYY-MM-DD>)". Si rien à signaler, omettre cette section entièrement.)
 
 ## Interdits absolus
 - Inventer une CVE, une référence légale, une déclaration officielle.
-- Pousser ailleurs que sur `claude/...`.
+- Écrire ailleurs que dans `docs/output/`.
 - Modifier `CLAUDE.md`, `prompts/`, `scripts/`, `.github/`, `mkdocs.base.yml`,
   `digests/` (les digests JORF sont générés par la GitHub Action, en
   lecture seule pour les routines).
