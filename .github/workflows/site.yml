@@ -1,0 +1,56 @@
+# Construit le site (MkDocs Material) et le publie sur GitHub Pages.
+# Les fusions faites par les autres workflows utilisent le jeton du dépôt et ne
+# déclenchent pas d'événement « push » : on se branche donc sur la fin de ces
+# workflows (workflow_run), avec un passage quotidien de sécurité.
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'digests/**', 'scripts/build_site.py', 'mkdocs.base.yml', 'requirements.txt', '.github/workflows/site.yml']
+  workflow_run:
+    workflows: ['automerge-veille', 'Digest JORF quotidien']
+    types: [completed]
+  schedule:
+    - cron: '15 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/build_site.py
+      - run: mkdocs build -f build/mkdocs.yml -d ../site
+        env:
+          NO_MKDOCS_2_WARNING: '1'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,57 @@
+name: Digest JORF quotidien
+
+on:
+  schedule:
+    # 05:30 UTC = 07:30 Paris (été) — après le tarball DILA de la nuit (~00h25)
+    - cron: '30 5 * * *'
+    # 20:30 UTC = 22:30 Paris — après le tarball DILA du soir (~21h00),
+    # rattrape les textes ajoutés en cours de journée
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date cible (AAAA-MM-JJ, vide = aujourd''hui)'
+        required: false
+      days_back:
+        description: 'Jours précédents à régénérer'
+        required: false
+        default: '1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jorf-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Générer le digest
+        run: |
+          ARGS="--days-back ${{ github.event.inputs.days_back || '1' }}"
+          if [ -n "${{ github.event.inputs.date }}" ]; then
+            ARGS="$ARGS --date ${{ github.event.inputs.date }}"
+          fi
+          python scripts/jorf_digest.py $ARGS
+
+      - name: Commit direct sur main
+        run: |
+          git config user.name "jorf-digest-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add digests/jorf/
+          if git diff --cached --quiet; then
+            echo "Aucun changement à committer."
+          else
+            git commit -m "digest JORF $(date -u +%F)"
+            git pull --rebase origin main
+            git push origin main
+          fi
