@@ -2,14 +2,14 @@
 
 ## Contexte
 Veille quotidienne autonome sur quatre domaines : cybersécurité (sécurité
-opérationnelle et paiements), immobilier, droit et fiscalité des sociétés, IA.
+opérationnelle, administration et collectivités), immobilier, droit et fiscalité des sociétés, IA.
 Le dépôt est public : n'y écrire aucune donnée personnelle, aucun nom de
 client ou d'employeur, aucune information tirée d'un outil professionnel.
 
 ## Règles strictes
 1. Langue : français exclusivement.
 2. Sources prioritaires : ANSSI, CERT-FR, MITRE NVD, CISA KEV, CISA Alerts & Advisorie, Légifrance, BOFiP,
-   Banque de France, ACPR, EBA, ENISA, éditeurs officiels.
+   CNIL, DINUM, ENISA, éditeurs officiels.
    Source primaire JORF/Légifrance = les digests `digests/jorf/<YYYY-MM-DD>.md`
    du repo (générés 2x/jour depuis l'open data DILA). Un texte présent dans
    un digest est confirmé en source primaire : le citer avec son NOR et son

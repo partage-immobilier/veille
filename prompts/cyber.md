@@ -1,6 +1,7 @@
 Tu vas effectuer la veille cybersécurité du jour pour un lecteur qui travaille en
 sécurité opérationnelle (centre de supervision, pare-feu applicatif, protection
-anti-DDoS, DNS) et qui suit aussi la sécurité des paiements. Le périmètre, les
+anti-DDoS, DNS) dans le secteur public : administrations de l'État,
+collectivités territoriales et mairies. Le périmètre, les
 sources et le format sont définis ci-dessous. Suis-les strictement.
 
 ## Méthode
@@ -14,7 +15,7 @@ sources et le format sont définis ci-dessous. Suis-les strictement.
       (aujourd'hui et hier — open data DILA, source primaire). Filtre
       les titres sur : sécurité, cybersécurité, numérique, données,
       cryptologie, résilience, électronique, réseaux. Utile pour les
-      textes FR (transposition NIS2, décrets d'application, DORA).
+      textes FR (transposition NIS2, décrets d'application, RGS, homologation).
       Citer NOR et URL Légifrance SANS fetcher cette URL. Digest
       absent ou vide : le noter dans l'Audit et continuer.
 1. Effectue des recherches web ciblées par catégorie (max 10 recherches au total).
@@ -180,68 +181,77 @@ d'attaque critique (postes de travail et clients web).
 - Krebs on Security : https://krebsonsecurity.com/
 - SANS Internet Storm Center : https://isc.sans.edu/
 
-### Cybermenaces secteur bancaire et financier
+### Cybermenaces sur l'administration française et les collectivités
 
-Menaces ciblant spécifiquement le secteur bancaire et financier, ou ayant un
-impact direct sur les institutions financières françaises et européennes.
+Menaces ciblant spécifiquement les administrations de l'État, les opérateurs
+publics, les collectivités territoriales et les mairies, ou ayant un impact
+direct sur les services publics numériques français.
 
 #### Rapports et alertes sectorielles
-- ENISA Threat Landscape Finance : https://www.enisa.europa.eu/topics/cyber-threats
-- ECB (Banque Centrale Européenne) cyber resilience : https://www.bankingsupervision.europa.eu/banking/tasks/cybersecurity/
-- EBA (European Banking Authority) cyber risk reports : https://www.eba.europa.eu/
-- ACPR cyber publications : https://acpr.banque-france.fr/
-- FS-ISAC (Financial Services ISAC) alerts publiques : https://www.fsisac.com/
-- Cybermalveillance.gouv.fr (tendances signalements particuliers) :
+- ANSSI (panorama de la cybermenace, synthèses collectivités, guides) : https://cyber.gouv.fr/
+- CERT-FR (rapports menaces et incidents, CTI) : https://www.cert.ssi.gouv.fr/cti/
+- Cybermalveillance.gouv.fr (collectivités, tendances des signalements) :
   https://www.cybermalveillance.gouv.fr/
-- TRACFIN rapports (fraude, blanchiment) : https://www.tracfin.economie.gouv.fr/
+- CNIL (violations de données, mises en demeure et sanctions d'organismes publics) : https://www.cnil.fr/
+- DINUM (système d'information de l'État, doctrine cloud) : https://www.numerique.gouv.fr/
+- CSIRT régionaux et InterCERT France (alertes aux collectivités).
+- ENISA Threat Landscape, volet administration publique : https://www.enisa.europa.eu/topics/cyber-threats
+- Cour des comptes et chambres régionales (rapports sur la sécurité numérique publique) : https://www.ccomptes.fr/
 
 #### Renseignement sur la menace (vendor reports)
-- Mandiant / Google TIG (focus finance) : https://cloud.google.com/blog/topics/threat-intelligence
+- Mandiant / Google TIG : https://cloud.google.com/blog/topics/threat-intelligence
 - CrowdStrike intelligence (rapports trimestriels)
-- Microsoft Threat Intelligence (DEV-XXXX et acteurs nommés)
+- Microsoft Threat Intelligence (acteurs étatiques nommés)
 - Cisco Talos : https://blog.talosintelligence.com/
-- Group-IB (spécialisé finance et fraude) : https://www.group-ib.com/blog/
+- Sekoia.io et HarfangLab (menaces visant la France et l'Europe)
 - Recorded Future Insikt Group
-- Trend Micro Research (rapports sectoriels finance)
-- Kaspersky Securelist (banking trojans, ATM malware)
+- Kaspersky Securelist
 
 #### Acteurs et campagnes à suivre
-- Groupes APT historiquement ciblant les banques : Lazarus (DPRK), Carbanak,
-  Cobalt Group, FIN6, FIN7, FIN8, FIN11, Evil Corp.
-- Banking trojans actifs : variantes modernes d'Emotet, TrickBot, IcedID,
-  QakBot, Pikabot, BumbleBee.
-- Mobile banking malware : Anatsa, Sharkbot, Octo, Hook, Brokewell.
-- ATM malware / Jackpotting.
-- POS malware (cible des commerçants partenaires).
-- Attaques SWIFT et systèmes de paiement interbancaires.
-- Phishing kits ciblant les banques françaises (BNP, Crédit Agricole, Société
-  Générale, BPCE, Crédit Mutuel, La Banque Postale).
-- Smishing (SMS), QR-code phishing (quishing), arnaque au faux conseiller.
+- Modes opératoires étatiques visant les administrations européennes : APT28,
+  APT29, Sandworm, Turla, APT31, APT40, Mustang Panda, Salt Typhoon, Kimsuky.
+- Hacktivisme et DDoS contre les sites publics français : NoName057(16) et
+  groupes affiliés, campagnes liées à l'actualité internationale ou électorale.
+- Rançongiciels frappant mairies, départements, régions, hôpitaux et
+  établissements publics : LockBit, Qilin, Akira, RansomHub, Medusa, INC Ransom
+  et leurs successeurs.
+- Hameçonnage usurpant les services publics : impots.gouv, ANTAI (amendes),
+  Ameli, France Travail, CAF, FranceConnect, ANTS, La Poste.
+- Défigurations de sites de mairies et détournements de noms de domaine.
+- Opérations d'ingérence numérique visant les institutions (suivi VIGINUM).
 
 #### Catégories d'incidents à surveiller
-- Compromission de prestataires financiers (supply chain).
-- Fuites de données bancaires / cartes (BIN ranges français).
-- Fraudes carte non présente (CNP) et tendances.
-- BEC (Business Email Compromise) ciblant des trésoreries.
-- DDoS extorsion sur banques européennes.
-- Attaques sur fintech, néobanques et acteurs de paiement (PSP, EMI).
-- Compromissions PSD2 / APIs Open Banking.
-- Incidents notables déclarés sous DORA (notification 4h).
+- Compromission de prestataires et d'éditeurs de logiciels métiers des
+  collectivités (état civil, finances locales, RH, GED), hébergeurs et
+  infogérants mutualisés (syndicats informatiques, centres de gestion).
+- Fuites de données d'administrés ou d'agents (France Travail, CAF, tiers
+  payant, fichiers de mairies), reventes sur les forums.
+- DDoS sur portails publics, téléservices et sites ministériels.
+- Paralysie de services municipaux par rançongiciel (durée, coût, mode dégradé).
+- Messagerie et annuaires : compromission de comptes d'agents, fraude au
+  virement visant les trésoreries et régies (faux RIB de fournisseur).
+- Sécurité des scrutins, des téléservices d'identité et de FranceConnect.
+- Incidents sur les réseaux interministériels et les messageries d'État.
 
-#### Sources presse spécialisée finance/cyber
-- BankInfoSecurity : https://www.bankinfosecurity.com/
+#### Sources presse spécialisée secteur public
+- La Gazette des communes : https://www.lagazettedescommunes.com/
+- Acteurs publics : https://acteurspublics.fr/
+- Localtis (Banque des Territoires) : https://www.banquedesterritoires.fr/
+- Association des maires de France : https://www.amf.asso.fr/
+- LeMagIT (suivi des cyberattaques en France) : https://www.lemagit.fr/
 - The Record (Recorded Future) : https://therecord.media/
 - DataBreaches.net (focus fuites) : https://databreaches.net/
-- Krebs on Security (fraude et carding).
 
-### Régulation paiement et secteur bancaire
-- ACPR publications : https://acpr.banque-france.fr/publications
-- Banque de France paiements : https://www.banque-france.fr/fr/stabilite-financiere
-- EBA (European Banking Authority) : https://www.eba.europa.eu/publications-and-media/press-releases
-- ESMA : https://www.esma.europa.eu/press-news/esma-news
+### Régulation et conformité du secteur public
+- ANSSI : référentiel général de sécurité (RGS), homologation, SecNumCloud,
+  qualifications, transposition NIS2 : https://cyber.gouv.fr/
+- CNIL (RGPD appliqué aux organismes publics) : https://www.cnil.fr/
+- DINUM (doctrine « cloud au centre », politique de sécurité des systèmes
+  d'information de l'État) : https://www.numerique.gouv.fr/
+- SGDSN (instructions interministérielles, sécurité des activités d'importance vitale) : https://www.sgdsn.gouv.fr/
 - ENISA : https://www.enisa.europa.eu/news
-- PCI Security Standards Council : https://www.pcisecuritystandards.org/about_us/press_releases/
-- Légifrance (publications du jour, mots-clés DORA, NIS2, sécurité numérique) : https://www.legifrance.gouv.fr/
+- Commission européenne (NIS2, Cyber Resilience Act, eIDAS 2, directive REC).
+- Légifrance (publications du jour, mots-clés NIS2, résilience, sécurité numérique, RGS) : https://www.legifrance.gouv.fr/
 
 ## Filtres qualité (à appliquer)
 
@@ -254,12 +264,12 @@ impact direct sur les institutions financières françaises et européennes.
   - les technologies suivies en priorité (toujours retenues)
   - Arch Linux et LineageOS
   - postes de travail et mobiles (Windows, macOS, iOS, Android)
-  - navigateurs (Chrome, Edge, Firefox, Safari) — postes employés et clients
-    web bancaires
+  - navigateurs (Chrome, Edge, Firefox, Safari) — postes des agents et
+    téléservices publics
 - Tout zero-day navigateur exploité in-the-wild est retenu sans condition de
   CVSS (impact critique sur les flottes utilisateurs).
-- Toute menace ciblant explicitement le secteur bancaire français ou européen
-  (acteurs, campagnes, fuites) est retenue même si la source n'est pas une
+- Toute menace ciblant explicitement une administration française, une
+  collectivité ou une mairie (acteurs, campagnes, fuites, rançongiciels) est retenue même si la source n'est pas une
   CVE technique.
 - Ignorer systématiquement :
   - Contenus sponsorisés et publi-rédactionnels.
@@ -287,7 +297,7 @@ détection demandés.
 Si rien : "Aucune information notable sur les dernières 24h".)
 
 ## Autres vulnérabilités significatives
-(CVE et advisories autres éditeurs avec impact potentiel en environnement bancaire.)
+(CVE et advisories autres éditeurs avec impact potentiel sur les systèmes d'information publics.)
 
 ## Navigateurs Web
 (Chrome, Edge, Firefox, Safari. Inclure obligatoirement tous les zero-day
@@ -303,15 +313,17 @@ in-the-wild, et les patches critiques applicables aux flottes de postes et de mo
 
 ## Threat intelligence et incidents notables
 (Campagnes d'attaque, ransomwares actifs, supply chain, fuites de données
-significatives dans le secteur financier ou tech.)
+significatives dans le secteur public ou tech.)
 
-## Menaces sectorielles bancaires
-(Campagnes ciblant les banques européennes/françaises, banking trojans actifs,
-acteurs APT financiers, fraudes notables, supply chain finance, BEC,
-phishing kits, incidents DORA déclarés publiquement.)
+## Menaces sur l'administration et les collectivités
+(Attaques contre des administrations de l'État, des collectivités et des mairies
+françaises ou européennes : rançongiciels, DDoS hacktivistes, espionnage
+étatique, fuites de données d'administrés, hameçonnage usurpant un service
+public, compromission de prestataires du secteur public.)
 
-## Régulation et conformité paiement
-(DORA, NIS2, PCI DSS, ACPR, EBA, ENISA, Banque de France. Publications du jour.)
+## Régulation et conformité du secteur public
+(NIS2 et sa transposition, RGS, homologation, SecNumCloud, RGPD côté organismes
+publics, doctrine cloud de l'État, CNIL, ANSSI, DINUM, ENISA. Publications du jour.)
 
 ## Sources consultées
 (Liste à puces des sources utilisées, chacune avec son statut d'accès :
@@ -326,7 +338,7 @@ lue directement / recherche indexée / digest DILA / échec réseau.)
 
 ## Niveau de confiance global : <faible|moyen|élevé>
 (Justifier en une phrase, par exemple : "Élevé — toutes les CVE croisées avec NVD
-et advisory éditeur. Moyen sur la régulation EBA où la source primaire renvoyait
+et advisory éditeur. Moyen sur la régulation ENISA où la source primaire renvoyait
 un 503 au moment de la consultation."
 Ne PAS dégrader la confiance au seul motif qu'un domaine de la liste des
 blocages permanents connus (legifrance.gouv.fr, etc.) n'est pas fetchable.
