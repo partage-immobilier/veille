@@ -1,0 +1,95 @@
+# Veille Immobilier — Rattrapage hebdomadaire — 2026-08-16
+
+Objectif de cette note : détecter ce que la veille quotidienne (`prompts/immo.md`) a pu manquer sur les 14 derniers jours (3 août – 16 août 2026), en priorisant les sources primaires (Légifrance, BOFiP) et les échéances à venir. Les veilles quotidiennes immo des 2026-08-06, 08-07, 08-13 et 08-16 ont déjà couvert une grande partie de cette fenêtre ; ce rattrapage vise spécifiquement les angles morts.
+
+**Limite d'accès à signaler** : comme lors des veilles précédentes, l'accès direct à `legifrance.gouv.fr`, `kohenavocats.fr/.com` et `consultations-publiques.developpement-durable.gouv.fr` a échoué aujourd'hui (blocage réseau du proxy de sortie, `EGRESS_BLOCKED`). Les éléments ci-dessous reposent donc sur des résultats de recherche indexés, recoupés entre plusieurs sources indépendantes chaque fois que possible. Le connecteur Pappers (`recherche-textes-loi`) était également indisponible aujourd'hui, faute de crédits — comme lors de plusieurs veilles précédentes (2026-08-02, 08-09).
+
+## Résumé exécutif
+
+- **[Rattrapage] Décret n° 2026-739 du 4 août 2026** (JORF n° 0182 du 6 août 2026) modifiant le diagnostic social et financier en cas de procédure judiciaire de résiliation de bail (prévention des expulsions locatives) : le déclenchement du diagnostic est avancé au stade du commandement de payer pour les bailleurs personnes physiques et SCI familiales, et un formulaire CERFA unique (n° 16227*01) est créé. **Non signalé par les veilles quotidiennes du 2026-08-06 et 2026-08-07**, qui avaient pourtant explicitement recherché le JORF du 3 au 7 août 2026 sur ce périmètre sans le trouver. Pertinence directe pour l'activité de bailleur de l'utilisateur (location longue durée, gestion des impayés). Voir « Items manqués » ci-dessous.
+- **[Rattrapage — impact majeur pour l'activité de marchand de biens] Ordonnance n° 2026-671 du 27 juillet 2026** (JO du 28 juillet 2026) : le transfert des dispositions de TVA (dont la TVA sur marge des marchands de biens) vers le Code des impositions sur les biens et services (CIBS) est **reporté du 1er septembre 2026 au 1er janvier 2027**. **Cette échéance a été mentionnée à tort comme imminente et inchangée dans les veilles quotidiennes des 2026-08-07 et 2026-08-13** (« la bascule … prévue au 1er septembre 2026 … approche sans élément nouveau »), alors que le report était déjà acté depuis le 27-28 juillet 2026, avant même la première de ces deux veilles. Voir « Items manqués » ci-dessous.
+- En dehors de ces deux rattrapages, aucun nouvel élément significatif identifié sur le reste du périmètre (DPE, PJL Jeanbrun, jurisprudence Cour de cassation, taux/OAT, Notaires de France, IEDOM) au-delà de ce que les veilles des 2026-08-13 et 2026-08-16 couvrent déjà.
+
+## Items manqués par la veille quotidienne
+
+### 1. Décret n° 2026-739 du 4 août 2026 — diagnostic social et financier / prévention des expulsions locatives
+
+- **Source primaire** : JORF n° 0182 du 6 août 2026, [légifrance.gouv.fr/jorf/jo/2026/08/06/0182](https://www.legifrance.gouv.fr/jorf/jo/2026/08/06/0182) (accès direct WebFetch en échec ce jour, EGRESS_BLOCKED ; existence et contenu confirmés par recherche indexée recoupant deux sources spécialisées indépendantes).
+- **Contenu** : le décret modifie le décret n° 2021-8 du 5 janvier 2021 relatif aux modalités de réalisation et au contenu du diagnostic social et financier effectué dans le cadre d'une procédure judiciaire aux fins de résiliation du bail. Il avance le déclenchement du diagnostic dès le commandement de payer (et non plus à un stade ultérieur de la procédure) pour les bailleurs personnes physiques ou sociétés civiles à caractère familial, crée un formulaire CERFA unique (n° 16227*01) pour homogénéiser sa mise en œuvre sur le territoire, et enrichit son contenu (mention de la saisine de la commission de coordination des actions de prévention des expulsions — CCAPEX — et des perspectives de relogement).
+- **Sources recoupées** : [Kohen Avocats — « Le diagnostic social et financier dans la procédure d'expulsion locative : les apports du décret du 4 août 2026 »](https://kohenavocats.fr/2026/08/11/diagnostic-social-financier-expulsion-locative-decret-4-aout-2026/), [Landot Avocats — « Comment réaliser, désormais, un diagnostic social et financier… »](https://blog.landot-avocats.net/2026/08/11/comment-realiser-desormais-un-diagnostic-social-et-financier-en-cas-de-procedure-judiciaire-aux-fins-de-resiliation-dun-bail/), [Service-public.fr — « Impayés de loyer : un accompagnement social déclenché plus tôt pour prévenir les expulsions »](https://www.service-public.gouv.fr/particuliers/actualites/A19035). **Confiance : moyenne à élevée** (trois sources indépendantes convergentes, dont une institutionnelle, mais absence de vérification directe du texte intégral sur Légifrance faute d'accès).
+- **Pourquoi manqué** : la veille du 2026-08-06 indique explicitement avoir effectué une « recherche ciblée sur le JORF des 3 au 6 août 2026 (mots-clés bail, location, logement, copropriété, DPE, meublé de tourisme, plus-value) : aucun texte pertinent identifié » — le texte existait pourtant dans le JORF de ce jour précis, probablement non retrouvé par la recherche indexée utilisée (le texte porte sur la « résiliation du bail » et le contentieux locatif plutôt que sur les mots-clés génériques recherchés).
+- **Pertinence pour l'utilisateur** : directe. En tant que bailleur en location longue durée (SCI IS/IR), ce décret modifie une étape de la procédure de recouvrement d'impayés et de résiliation de bail applicable à ses baux d'habitation nus, notamment si le bailleur est une SCI à caractère familial.
+
+### 2. Ordonnance n° 2026-671 du 27 juillet 2026 — report de la bascule TVA/CIBS au 1er janvier 2027
+
+- **Source primaire** : Ordonnance n° 2026-671 du 27 juillet 2026 portant divers ajustements du code des impositions sur les biens et services, publiée au JO le 28 juillet 2026. Rapport au Président de la République associé référencé sur Légifrance : [légifrance.gouv.fr/jorf/id/JORFTEXT000054497139](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054497139) (accès direct en échec ce jour, EGRESS_BLOCKED ; existence confirmée par recherche indexée, titre exact du texte identifié sur le domaine legifrance.gouv.fr).
+- **Contenu** : l'ordonnance reporte du 1er septembre 2026 au **1er janvier 2027** l'entrée en vigueur du transfert des dispositions relatives à la TVA — dont le régime de TVA sur marge des marchands de biens (futurs articles L. 221-18 à L. 221-20 du CIBS) — vers le Code des impositions sur les biens et services (CIBS), initialement prévu par l'ordonnance n° 2025-1247 du 17 décembre 2025. Le report est motivé par le besoin de laisser aux acteurs le temps de se préparer à cette bascule, dans un contexte de mise en œuvre concomitante de la réforme de la facturation électronique au 1er septembre 2026. L'ordonnance regroupe par ailleurs, dans une même subdivision du CIBS, les dispositions relatives au droit à déduction de la TVA. La doctrine administrative applicable reste par ailleurs inchangée dans l'intervalle.
+- **Sources recoupées** : [Lexia Conseil — « Recodification de la TVA : le transfert dans le CIBS reporté au 1er janvier 2027 »](https://www.lexia-conseil.fr/recodification-de-la-tva-le-transfert-dans-le-cibs-reporte-au-1er-janvier-2027/), [Fiscal Online — « Report au 1er janvier 2027 de la recodification de la TVA »](https://fiscalonline.com/Entreprise/report-1er-janvier-2027-recodification-tva-cibs), [Cridon Nord-Est](https://www.cridon-ne.org/recodification-tva-cibs-reportee/), [Arsene Taxand](https://arsene-taxand.com/actualites/cibs-ordonnance-modificative-avant-lautonome-et-entree-en-vigueur-1er-janvier-2027), [Cabinet Metay — expert-comptable](https://www.cabinetmetay.com/le-transfert-des-dispositions-relatives-a-la-tva-dans-le-cibs-est-reporte-au-1er-janvier-2027/). **Confiance : élevée** (cinq sources spécialisées indépendantes convergentes — cabinets d'avocats fiscalistes, expert-comptable, presse fiscale spécialisée — plus la référence Légifrance du rapport au Président de la République associé à l'ordonnance).
+- **Pourquoi manqué** : l'ordonnance est datée du 27 juillet 2026, soit **antérieure** à toutes les veilles quotidiennes qui ont traité ce sujet dans la fenêtre couverte (2026-08-07 : « la bascule de la TVA sur marge … prévue au 1er septembre 2026 … approche sans élément nouveau » ; 2026-08-13 : formulation identique). Le sujet ayant été classé « suivi, sans changement » à chaque passage plutôt que revérifié en source primaire, le report n'a pas été détecté malgré son importance.
+- **Pertinence pour l'utilisateur** : directe et significative pour l'activité de marchand de biens (SAS). L'échéance opérationnelle à anticiper (mise en conformité des actes de vente, sécurisation des conditions d'application de la TVA sur marge notamment sur les terrains à bâtir à la lumière de la jurisprudence Icade Promotion) est décalée de quatre mois, ce qui donne un délai de préparation supplémentaire mais ne doit pas être ignoré dans la planification des opérations en cours.
+
+### Item mentionné pour exhaustivité, pertinence secondaire
+
+- **Réforme des baux commerciaux** — loi promulguée le 26 mai 2026, publiée au JO le 27 mai 2026 (paiement mensuel du loyer opposable au bailleur, restitution du dépôt de garantie sous 3 mois — transfert de l'obligation de restitution au nouvel acquéreur en cas de cession du local **à compter du 26 août 2026** —, validation des clauses « tunnel » d'indexation, conditions resserrées pour la clause résolutoire). Cette loi est antérieure à la fenêtre de 14 jours de ce rattrapage et n'apparaît dans aucune veille passée (`docs/index.md`), mais elle concerne les baux **commerciaux**, hors périmètre prioritaire résidentiel/marchand de biens explicitement suivi pour l'utilisateur. Mentionnée ici uniquement en raison de l'échéance du 26 août 2026 (transfert de l'obligation de restitution du dépôt de garantie lors d'une cession), pertinente si le portefeuille de l'utilisateur (SCI, SAS marchand de biens) détient ou cède des locaux commerciaux loués. **Non recoupée en source primaire aujourd'hui (EGRESS_BLOCKED). Confiance : faible à moyenne.** Non traité comme un manqué à part entière compte tenu de la pertinence incertaine pour le profil de l'utilisateur.
+
+## Échéances d'entrée en vigueur dans les 6 prochains mois (jusqu'au 16/02/2027)
+
+| Date | Échéance | Texte / source | Statut |
+|---|---|---|---|
+| 26 août 2026 | Transfert au nouvel acquéreur de l'obligation de restitution du dépôt de garantie en cas de cession d'un local loué à bail commercial | Loi du 26 mai 2026 (JO 27 mai 2026) sur les baux commerciaux | Nouveau (voir « Item mentionné pour exhaustivité » ci-dessus) ; pertinence incertaine pour le profil de l'utilisateur |
+| 1er septembre 2026 | Réforme de la facturation électronique (obligation de réception) | Ordonnance n° 2021-1190 et suivantes | Rappel de calendrier fiscal général, hors périmètre immobilier strict |
+| Septembre-octobre 2026 (date précise non arrêtée) | Examen en séance plénière du PJL « Relance et décentralisation du logement » (Jeanbrun), n° 3058, procédure accélérée | Dossier législatif Assemblée nationale / Sénat pjl25-801 | Déjà suivi ; aucune date de séance encore arrêtée à ce jour |
+| 1er octobre 2026 | Entrée en vigueur des nouveaux contrats-types de location (clause résolutoire, mention résidence principale) | Décret n° 2026-596 du 6 juillet 2026 (JORFTEXT000054393114) | Déjà suivi depuis le 2026-07-10, aucune évolution |
+| 1er janvier 2027 | **Report** : entrée en vigueur du transfert des dispositions de TVA (dont TVA sur marge marchand de biens) dans le CIBS | **Ordonnance n° 2026-671 du 27 juillet 2026** — remplace l'échéance du 1er septembre 2026 initialement prévue par l'ordonnance n° 2025-1247 du 17 décembre 2025 | **Nouveau — voir « Items manqués » n° 2 ci-dessus** |
+| 1er janvier 2027 | Application visée du nouveau coefficient de conversion électricité du DPE (1,7), sous réserve de publication de l'arrêté définitif | Consultation publique close le 6 août 2026, synthèse publiée (78 défavorables / 29 favorables, valeur 1,7 maintenue) ; arrêté définitif toujours non publié à ce jour | Déjà suivi (voir veille du 2026-08-16) ; arrêté définitif toujours en attente |
+| 31 juillet 2027 | Fin de la reconduction du plafonnement des loyers en zones tendues (relocation/renouvellement) | Décret n° 2026-644 du 20 juillet 2026 | Déjà suivi, en vigueur depuis le 1er août 2026 |
+
+## Section Audit (obligatoire)
+
+### Sources officielles consultées
+
+| Source | Dernier élément vu | Statut d'accès |
+|---|---|---|
+| Légifrance (recherche indexée, JORF 3 au 16 août 2026) | Décret n° 2026-739 du 4 août 2026 (diagnostic social et financier) identifié comme non couvert ; décrets déjà couverts par les veilles quotidiennes (n° 2026-763, 2026-774, 2026-776, 2026-777) confirmés hors périmètre | Accès direct WebFetch en échec (EGRESS_BLOCKED) ; recherche indexée uniquement |
+| Légifrance — Ordonnance n° 2026-671 du 27 juillet 2026 | Report de la bascule TVA/CIBS au 1er janvier 2027, identifié par recoupement de 5 sources fiscales spécialisées + référence Légifrance indexée | Accès direct WebFetch en échec (EGRESS_BLOCKED) ; non vérifié en texte intégral |
+| Consultations publiques — ministère de la Transition écologique (arrêté DPE) | Statut inchangé depuis le 2026-08-16 : synthèse publiée, arrêté définitif toujours non publié | Non re-vérifié en direct ce jour (accès bloqué), cohérent avec la veille du 2026-08-16 |
+| BOFiP-Impôts | Instruction sur réintégration amortissements LMNP toujours non publiée ; aucune actualité BOFiP nouvelle identifiée sur le périmètre prioritaire (les actualités du 10 et 12 août 2026 repérées concernent le Pacte Dutreil et la contribution exceptionnelle sur les bénéfices, hors périmètre immobilier direct) | Non consulté en direct ; recherche indexée uniquement |
+| Assemblée nationale / Sénat — PJL Relance Logement (pjl25-801, n° 3058) | Aucune date de séance plénière arrêtée à ce jour ; examen toujours visé « à la rentrée » | Accessible via recherche indexée |
+| Cour de cassation / Légifrance (jurisprudence 3e civ.) | Aucune décision postérieure au 2 juillet 2026 (n° 24-19.787, déjà rapportée le 2026-08-06) identifiée sur le périmètre bail/copropriété | Recherche indexée uniquement |
+| Notaires de France — note de conjoncture immobilière | Aucune édition postérieure au 23 juillet 2026 confirmée | Non consulté en direct (accès bloqué) |
+| IEDOM (Réunion, Guadeloupe) | Lettres de juillet 2026 toujours les plus récentes ; aucune édition d'août 2026 identifiée | Accessible via recherche indexée |
+| Connecteur « Données immobilières France » (data.gouv.fr, search_datasets) | Requête « demandes valeurs foncières », 30 derniers jours | Interrogé avec succès ; aucun jeu de données national nouveau et pertinent pour le portefeuille suivi |
+| Connecteur « Pappers » (recherche-textes-loi) | Non interrogé avec succès | **Indisponible aujourd'hui : crédits Pappers épuisés**, comme lors de plusieurs veilles précédentes |
+
+### Requêtes effectuées (11)
+
+1. `Légifrance JORF août 2026 décret bail location logement copropriété DPE plus-value meublé`
+2. `décret location août 2026 site:legifrance.gouv.fr`
+3. `réforme bail 2026`
+4. `BOFiP actualité août 2026`
+5. `fiscalité immobilière août 2026`
+6. `"Décret n° 2026-739" 4 août 2026 diagnostic social financier résiliation bail`
+7. `décret n° 2026-739 legifrance.gouv.fr JORFTEXT`
+8. `arrêté DPE coefficient conversion électricité 1,7 publication JORF texte définitif août 2026`
+9. `Cour de cassation troisième chambre civile bail copropriété arrêt août 2026`
+10. `PJL relance décentralisation logement Jeanbrun Assemblée nationale calendrier séance septembre 2026`
+11. `TVA sur la marge Code des impositions biens services CIBS 1er septembre 2026 marchand de biens`
+12. `Notaires de France note de conjoncture immobilière août 2026 transactions`
+13. `ordonnance 27 juillet 2026 report entrée vigueur TVA CIBS 1er janvier 2027`
+14. `IEDOM lettre conjoncture août 2026 Réunion Guadeloupe logement immobilier`
+
+Compléments : tentative WebFetch sur `legifrance.gouv.fr` (échec EGRESS_BLOCKED) ; tentative WebFetch sur `kohenavocats.com` (échec EGRESS_BLOCKED) ; `mcp__Donn_es_immobili_res_France__search_datasets` (« demandes valeurs foncières », 30 derniers jours) ; `mcp__Pappers__recherche-textes-loi` (échec, crédits insuffisants) ; lecture de `docs/index.md` et des notes `docs/output/2026-08-06_immo.md`, `2026-08-07_immo.md`, `2026-08-09_immo-hebdo.md`, `2026-08-13_immo.md`, `2026-08-16_immo.md` pour établir la liste des sujets déjà couverts.
+
+### Items écartés
+
+| Item | Raison de l'exclusion |
+|---|---|
+| Réforme des baux commerciaux (loi du 26 mai 2026) | Périmètre commercial, hors focus résidentiel/marchand de biens prioritaire de l'utilisateur ; mentionnée en note secondaire uniquement pour l'échéance du 26 août 2026 |
+| BOFiP Pacte Dutreil (recentrage, actualité du 10 août 2026) | Concerne la transmission d'entreprise (holdings, exonération de 75 %), pas directement le régime fiscal immobilier LMNP/SCI/marchand de biens de l'utilisateur |
+| Notaires de France « 958 000 transactions +11 % » (article Immo Matin) | Donnée déjà identifiée et écartée comme antérieure (note du 27 avril 2026) lors de la veille du 2026-08-09 ; aucune nouveauté |
+| Baromètres de taux et OAT 10 ans (semaine du 10-16 août) | Niveaux stables, cohérents avec ce que la veille du 2026-08-16 a déjà rapporté ; aucun mouvement distinct |
+| Jurisprudence Cass. 3e civ. de juin 2026 (24-16.993, 24-16.483, 24-12.681, 24-11.437) | Décisions antérieures à la fenêtre des 14 derniers jours et sans lien direct avec le périmètre prioritaire (baux commerciaux, meublé) identifié lors de la recherche complémentaire |
+
+## Niveau de confiance global : moyen
+
+Ce rattrapage identifie deux manqués substantiels de la veille quotidienne sur la fenêtre du 3 au 16 août 2026 : le décret n° 2026-739 du 4 août 2026 (diagnostic social et financier / prévention des expulsions, confiance moyenne à élevée) et surtout l'ordonnance n° 2026-671 du 27 juillet 2026 qui reporte au 1er janvier 2027 la bascule de la TVA sur marge des marchands de biens dans le CIBS (confiance élevée, cinq sources spécialisées convergentes) — un point que trois veilles quotidiennes successives (2026-08-07, 08-13) ont traité à tort comme une échéance imminente et inchangée au 1er septembre 2026. Ces deux résultats doivent être lus avec la réserve habituelle : l'accès direct à Légifrance et aux sites de doctrine juridique a été intégralement bloqué ce jour (EGRESS_BLOCKED), limitant la vérification aux seuls résultats indexés et au recoupement entre sources secondaires convergentes, sans confirmation en texte intégral sur source primaire. Le connecteur Pappers était également indisponible faute de crédits. En dehors de ces deux rattrapages, aucun autre élément significatif et non couvert n'a été identifié sur le reste du périmètre prioritaire.

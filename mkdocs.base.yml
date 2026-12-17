@@ -1,0 +1,69 @@
+# Configuration de base du site. La navigation est ajoutée par scripts/build_site.py,
+# qui écrit le fichier complet dans build/mkdocs.yml.
+site_name: Veille
+site_description: Veille quotidienne cyber, immobilier, sociétés et IA à partir de sources officielles
+site_url: https://partage-immobilier.github.io/veille/
+repo_url: https://github.com/partage-immobilier/veille
+repo_name: partage-immobilier/veille
+edit_uri: ""
+docs_dir: docs
+use_directory_urls: true
+
+theme:
+  name: material
+  language: fr
+  font: false
+  icon:
+    logo: material/radar
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.top
+    - navigation.prune
+    - search.suggest
+    - search.highlight
+    - toc.follow
+
+extra_css:
+  - assets/veille.css
+
+plugins:
+  - search:
+      lang: fr
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - sane_lists
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences
+  - pymdownx.magiclink
+
+validation:
+  links:
+    not_found: info
+    anchors: info
+    unrecognized_links: info

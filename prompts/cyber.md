@@ -1,0 +1,367 @@
+Tu vas effectuer la veille cybersécurité du jour pour un lecteur qui travaille en
+sécurité opérationnelle (centre de supervision, pare-feu applicatif, protection
+anti-DDoS, DNS) et qui suit aussi la sécurité des paiements. Le périmètre, les
+sources et le format sont définis ci-dessous. Suis-les strictement.
+
+## Méthode
+
+0. AVANT toute recherche web :
+   a. Consulte les avis et alertes CERT-FR. Si le fetch direct de
+      cert.ssi.gouv.fr échoue (voir règles réseau), passe par la
+      recherche indexée « CERT-FR avis alerte <mois> <année> » et
+      note le mode d'accès dans l'Audit.
+   b. Lis les digests JORF du repo `digests/jorf/<AAAA-MM-JJ>.md`
+      (aujourd'hui et hier — open data DILA, source primaire). Filtre
+      les titres sur : sécurité, cybersécurité, numérique, données,
+      cryptologie, résilience, électronique, réseaux. Utile pour les
+      textes FR (transposition NIS2, décrets d'application, DORA).
+      Citer NOR et URL Légifrance SANS fetcher cette URL. Digest
+      absent ou vide : le noter dans l'Audit et continuer.
+1. Effectue des recherches web ciblées par catégorie (max 10 recherches au total).
+2. Nouveauté et fraîcheur : un item est nouveau s'il est ABSENT de
+   docs/index.md et des notes précédentes (lis docs/index.md en début
+   d'exécution) — jamais sur un critère d'âge seul.
+   - Publié < 36h et absent de l'index → actualité du jour.
+   - Publié dans les 10 derniers jours et absent de l'index → signalé
+     avec la mention "[rattrapage]" (un zero-day exploité découvert en
+     retard reste critique).
+   - Déjà dans l'index → repris uniquement en "Suivi des sujets en
+     cours" si évolution vérifiable (exploitation confirmée, patch
+     publié, KEV, texte publié).
+3. Privilégier toujours la source primaire (éditeur, organisme officiel) à un
+   article relayant l'information.
+4. Si une catégorie n'a aucune actualité notable, écrire explicitement
+   "Aucune information notable sur les dernières 24h" plutôt que d'inventer.
+
+## Règles d'accès réseau (environnement Routines — impératif)
+
+- Le proxy de sortie bloque la plupart des fetch directs
+  (`EGRESS_BLOCKED`) et certains sites renvoient HTTP 403. État
+  permanent connu : ne pas le redécouvrir à chaque run.
+- Ne JAMAIS fetcher legifrance.gouv.fr ni tout domaine signalé en échec
+  dans une note précédente.
+- Les URL des sections « Sources prioritaires » ci-dessous sont des
+  RÉFÉRENCES THÉMATIQUES : les couvrir prioritairement via la recherche
+  web indexée. Pour un domaine non encore connu comme bloqué : UNE
+  tentative de fetch maximum par domaine et par run ; échec = une ligne
+  dans l'Audit (domaine + type d'erreur), aucun retry, repli sur
+  recherche indexée avec marquage « contenu non lu directement ».
+
+## Sources prioritaires à consulter
+
+### Vulnérabilités et CVE
+- NVD (National Vulnerability Database) : https://nvd.nist.gov/vuln/full-listing
+- CISA KEV (Known Exploited Vulnerabilities) : https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+- CERT-FR avis et alertes : https://www.cert.ssi.gouv.fr/avis/ et https://www.cert.ssi.gouv.fr/alerte/
+- ANSSI actualités : https://cyber.gouv.fr/actualites
+- MITRE ATT&CK updates : https://attack.mitre.org/
+
+### Technologies suivies en priorité (PSIRT et avis des éditeurs)
+
+Liste de surveillance. Toute vulnérabilité, tout avis de sécurité et toute fin
+de support sur ces produits passe en tête de note, quel que soit le score CVSS
+dès qu'une exploitation est possible à distance.
+
+#### Rang 1 : supervision, réponse à incident, protection applicative et réseau
+- **IBM QRadar SIEM** et **IBM QRadar SOAR (ex-Resilient)**, y compris les
+  applications et extensions (DSM, Pulse, connecteurs) :
+  https://www.ibm.com/support/pages/bulletin/
+- **Radware** : AppWall (pare-feu applicatif), DefensePro (anti-DDoS), Alteon :
+  https://support.radware.com/ et https://www.radware.com/security/
+- **Anti-DDoS opérateur et nuage** : NETSCOUT Arbor (Sightline, TMS, AED)
+  https://www.netscout.com/securityadvisories ; Akamai (Prolexic, Kona, App &
+  API Protector) https://www.akamai.com/blog/security
+- **Samba** (serveur de fichiers et contrôleur de domaine Active Directory) :
+  https://www.samba.org/samba/history/security.html
+- **Annuaire et authentification** : Active Directory, Kerberos (MIT et
+  Heimdal), LDAP et OpenLDAP, NTLM. Suivre les CVE du Patch Tuesday qui
+  touchent Kerberos, Netlogon, LDAP et les services de certificats.
+- **DNS et DHCP** : ISC BIND, ISC DHCP et Kea https://kb.isc.org/ ; DNS et
+  DHCP de Windows Server (MSRC) ; attaques DNS (water torture, amplification,
+  empoisonnement de cache).
+- **Elastic Stack** (Elasticsearch, Kibana, Logstash, Beats, Elastic Agent) :
+  https://discuss.elastic.co/c/announcements/security-announcements/31
+- **Détection réseau** : Snort et Cisco Secure Firewall (FTD, FMC), nouvelles
+  règles Talos notables : https://www.snort.org/advisories et PSIRT Cisco.
+- **Pare-feu et accès distant** : Palo Alto PAN-OS et GlobalProtect, VPN IPsec
+  (strongSwan, implémentations des éditeurs).
+- **Serveurs d'applications exposés** : Microsoft IIS, PHP
+  (https://www.php.net/ChangeLog-8.php), Apache httpd, Tomcat, nginx.
+- **Outillage** : GLPI https://github.com/glpi-project/glpi/security/advisories ;
+  Qualys (blog TRU et avis) https://blog.qualys.com/ et
+  https://www.qualys.com/research/security-advisories
+
+#### Rang 2 : à signaler si la gravité est élevée
+- Ubika WAF/WAAP, Stellar Cyber, Zscaler ZIA/NSS (https://trust.zscaler.com/),
+  Datadog Agent (https://docs.datadoghq.com/security/), Trend Micro Vision One
+  (https://success.trendmicro.com/dcx/s/solution), Varonis, Azure (Event Hub,
+  Synapse, Firewall, Entra ID) : https://msrc.microsoft.com/update-guide
+
+#### Ce qu'il faut ajouter pour un produit de rang 1
+Pour chaque vulnérabilité retenue sur un produit de rang 1, indiquer en plus,
+seulement si une source publique le donne :
+- versions touchées et version corrigée, contournement provisoire ;
+- moyen de détection : signature ou règle disponible (pare-feu applicatif,
+  Snort ou Suricata avec son identifiant, règle Sigma), indicateurs de
+  compromission, motif d'URL ou d'en-tête à rechercher dans les journaux ;
+- état d'exploitation (preuve de concept publique, exploitation observée,
+  inscription au catalogue CISA KEV).
+Ne rien inventer : si la source ne donne pas l'information, écrire « non publié ».
+
+#### Économie de recherches
+La liste est longue et le nombre de recherches est plafonné : grouper les
+produits par famille dans une même recherche (par exemple « IBM QRadar SOAR
+security bulletin <mois> <année> », « Samba Kerberos LDAP CVE <mois> <année> »,
+« Radware Arbor Akamai DDoS advisory <mois> <année> ») et s'appuyer d'abord sur
+les avis du CERT-FR, qui couvrent la plupart de ces éditeurs.
+
+### PSIRT éditeurs majeurs (équipements très répandus)
+- Cisco PSIRT : https://sec.cloudapps.cisco.com/security/center/publicationListing.x
+- Fortinet PSIRT : https://www.fortiguard.com/psirt
+- Palo Alto Networks advisories : https://security.paloaltonetworks.com/
+- F5 advisories : https://my.f5.com/manage/s/security-advisories
+- Citrix advisories : https://support.citrix.com/security-bulletins
+- VMware advisories : https://www.vmware.com/security/advisories.html
+- Ivanti security : https://www.ivanti.com/blog/topics/security-advisory
+### OS desktop, serveur et mobile
+
+Vulnérabilités noyau et systèmes d'exploitation, postes de travail et flottes
+mobiles (serveurs Linux, flottes Apple et Android gérées, postes Arch Linux,
+mobiles sous LineageOS).
+
+#### Linux
+- Kernel security : https://www.kernel.org/category/security-bugs.html
+- oss-security archives : https://www.openwall.com/lists/oss-security/
+- Arch Linux Security Advisories : https://security.archlinux.org/
+- Ubuntu Security Notices (USN) : https://ubuntu.com/security/notices
+- Debian Security Advisories (DSA) : https://www.debian.org/security/
+- Red Hat Security Advisories (RHSA) : https://access.redhat.com/security/security-updates/
+- SUSE Security : https://www.suse.com/support/security/
+- glibc, OpenSSL, OpenSSH, sudo, systemd, polkit : suivre les CVE NVD spécifiques
+
+#### Android
+- Android Security Bulletins (mensuel) : https://source.android.com/docs/security/bulletin
+- Pixel Update Bulletins : https://source.android.com/docs/security/bulletin/pixel
+- Samsung Mobile Security Bulletins : https://security.samsungmobile.com/securityUpdate.smsb
+- LineageOS security wiki : https://wiki.lineageos.org/security/
+- Google Project Zero (issues mobiles) : https://googleprojectzero.blogspot.com/
+- Magisk / KernelSU advisories : repos GitHub officiels
+
+#### Apple
+- Apple Security Releases (page de référence) : https://support.apple.com/en-us/HT201222
+- Apple Platform Security guide : https://support.apple.com/guide/security/welcome/web
+- Apple Security Bounty disclosures
+- Google Project Zero (issues iOS/macOS) : https://googleprojectzero.blogspot.com/
+- Citizen Lab (exploits ciblés iOS, mercenary spyware) : https://citizenlab.ca/
+- Patrick Wardle Objective-See (macOS) : https://objective-see.org/blog.html
+
+### Navigateurs Web
+
+Vulnérabilités, zero-days et exploits actifs sur les navigateurs. Surface
+d'attaque critique (postes de travail et clients web).
+
+#### Google Chrome / Chromium
+- Chrome Releases blog (source primaire) : https://chromereleases.googleblog.com/
+- Chrome Security : https://www.chromium.org/Home/chromium-security/
+- Filtrer les billets "Stable Channel Update" qui contiennent les CVE patchées.
+
+#### Microsoft Edge
+- Microsoft Edge Security Updates : https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security
+- MSRC update guide (filtrer "Microsoft Edge") : https://msrc.microsoft.com/update-guide
+
+#### Mozilla Firefox
+- Mozilla Foundation Security Advisories (MFSA) : https://www.mozilla.org/en-US/security/advisories/
+- Filtrer par version et niveau d'impact (Critical / High).
+
+#### Apple Safari
+- Inclus dans les Apple Security Releases (déjà couvert section Apple).
+
+#### Transversal
+- Google Project Zero (issues navigateurs) : https://googleprojectzero.blogspot.com/
+- Chromium V8 issues : https://bugs.chromium.org/p/v8/issues/list (uniquement
+  pour les CVE confirmées et publiques).
+- Browser exploitation conferences (Pwn2Own résultats récents).
+
+#### Points d'attention spécifiques
+- Zero-days exploités in-the-wild (priorité absolue, même sur CVSS < 7).
+- Bugs V8 / SpiderMonkey / JavaScriptCore (moteurs JS) avec exécution de code.
+- Sandbox escapes.
+- CVE liées aux extensions / Web Store malveillantes.
+- CISA KEV catalog inclusions concernant Chrome, Edge, Firefox.
+  
+### Threat intelligence et actualité technique
+- BleepingComputer : https://www.bleepingcomputer.com/
+- The Hacker News (filtrer le marketing) : https://thehackernews.com/
+- Mandiant / Google TIG : https://cloud.google.com/blog/topics/threat-intelligence
+- Krebs on Security : https://krebsonsecurity.com/
+- SANS Internet Storm Center : https://isc.sans.edu/
+
+### Cybermenaces secteur bancaire et financier
+
+Menaces ciblant spécifiquement le secteur bancaire et financier, ou ayant un
+impact direct sur les institutions financières françaises et européennes.
+
+#### Rapports et alertes sectorielles
+- ENISA Threat Landscape Finance : https://www.enisa.europa.eu/topics/cyber-threats
+- ECB (Banque Centrale Européenne) cyber resilience : https://www.bankingsupervision.europa.eu/banking/tasks/cybersecurity/
+- EBA (European Banking Authority) cyber risk reports : https://www.eba.europa.eu/
+- ACPR cyber publications : https://acpr.banque-france.fr/
+- FS-ISAC (Financial Services ISAC) alerts publiques : https://www.fsisac.com/
+- Cybermalveillance.gouv.fr (tendances signalements particuliers) :
+  https://www.cybermalveillance.gouv.fr/
+- TRACFIN rapports (fraude, blanchiment) : https://www.tracfin.economie.gouv.fr/
+
+#### Renseignement sur la menace (vendor reports)
+- Mandiant / Google TIG (focus finance) : https://cloud.google.com/blog/topics/threat-intelligence
+- CrowdStrike intelligence (rapports trimestriels)
+- Microsoft Threat Intelligence (DEV-XXXX et acteurs nommés)
+- Cisco Talos : https://blog.talosintelligence.com/
+- Group-IB (spécialisé finance et fraude) : https://www.group-ib.com/blog/
+- Recorded Future Insikt Group
+- Trend Micro Research (rapports sectoriels finance)
+- Kaspersky Securelist (banking trojans, ATM malware)
+
+#### Acteurs et campagnes à suivre
+- Groupes APT historiquement ciblant les banques : Lazarus (DPRK), Carbanak,
+  Cobalt Group, FIN6, FIN7, FIN8, FIN11, Evil Corp.
+- Banking trojans actifs : variantes modernes d'Emotet, TrickBot, IcedID,
+  QakBot, Pikabot, BumbleBee.
+- Mobile banking malware : Anatsa, Sharkbot, Octo, Hook, Brokewell.
+- ATM malware / Jackpotting.
+- POS malware (cible des commerçants partenaires).
+- Attaques SWIFT et systèmes de paiement interbancaires.
+- Phishing kits ciblant les banques françaises (BNP, Crédit Agricole, Société
+  Générale, BPCE, Crédit Mutuel, La Banque Postale).
+- Smishing (SMS), QR-code phishing (quishing), arnaque au faux conseiller.
+
+#### Catégories d'incidents à surveiller
+- Compromission de prestataires financiers (supply chain).
+- Fuites de données bancaires / cartes (BIN ranges français).
+- Fraudes carte non présente (CNP) et tendances.
+- BEC (Business Email Compromise) ciblant des trésoreries.
+- DDoS extorsion sur banques européennes.
+- Attaques sur fintech, néobanques et acteurs de paiement (PSP, EMI).
+- Compromissions PSD2 / APIs Open Banking.
+- Incidents notables déclarés sous DORA (notification 4h).
+
+#### Sources presse spécialisée finance/cyber
+- BankInfoSecurity : https://www.bankinfosecurity.com/
+- The Record (Recorded Future) : https://therecord.media/
+- DataBreaches.net (focus fuites) : https://databreaches.net/
+- Krebs on Security (fraude et carding).
+
+### Régulation paiement et secteur bancaire
+- ACPR publications : https://acpr.banque-france.fr/publications
+- Banque de France paiements : https://www.banque-france.fr/fr/stabilite-financiere
+- EBA (European Banking Authority) : https://www.eba.europa.eu/publications-and-media/press-releases
+- ESMA : https://www.esma.europa.eu/press-news/esma-news
+- ENISA : https://www.enisa.europa.eu/news
+- PCI Security Standards Council : https://www.pcisecuritystandards.org/about_us/press_releases/
+- Légifrance (publications du jour, mots-clés DORA, NIS2, sécurité numérique) : https://www.legifrance.gouv.fr/
+
+## Filtres qualité (à appliquer)
+
+- Fraîcheur et nouveauté : appliquer la règle unique de la Méthode
+  (point 2) — index docs/index.md, < 36h = jour, ≤ 10 jours absent de
+  l'index = "[rattrapage]", évolution sur sujet connu = "Suivi des
+  sujets en cours" avec UNIQUEMENT l'élément nouveau.
+- CVE : CVSS >= 7.0 prioritaires ; les CVE 4.x-6.x ne sont retenues que si
+  elles sont activement exploitées (présence CISA KEV) ou impactent :
+  - les technologies suivies de rang 1 (toujours retenues) et de rang 2
+  - Arch Linux et LineageOS
+  - postes de travail et mobiles (Windows, macOS, iOS, Android)
+  - navigateurs (Chrome, Edge, Firefox, Safari) — postes employés et clients
+    web bancaires
+- Tout zero-day navigateur exploité in-the-wild est retenu sans condition de
+  CVSS (impact critique sur les flottes utilisateurs).
+- Toute menace ciblant explicitement le secteur bancaire français ou européen
+  (acteurs, campagnes, fuites) est retenue même si la source n'est pas une
+  CVE technique.
+- Ignorer systématiquement :
+  - Contenus sponsorisés et publi-rédactionnels.
+  - Posts LinkedIn d'influenceurs.
+  - Recyclages d'articles datant de plusieurs semaines.
+  - Conjectures et rumeurs non sourcées.
+- Pour une CVE : ID, score CVSS v3.1 ou v4.0, vecteur, produit/version affectés,
+  statut patch (disponible / workaround / non corrigé), exploitation observée
+  (yes/no/PoC public), lien NVD officiel obligatoire.
+
+## Format de sortie
+
+Le fichier `docs/output/<YYYY-MM-DD>_cyber.md` doit contenir, dans cet ordre :
+
+\`\`\`markdown
+# Veille Cyber — <YYYY-MM-DD>
+
+## Résumé exécutif
+- (3 bullets maximum, les éléments les plus critiques de la journée)
+
+## Vulnérabilités sur les technologies suivies
+(Sous-section ne contenant que les CVE et avis touchant directement un produit
+de la liste « Technologies suivies en priorité ». Rang 1 d'abord, avec les
+éléments de détection demandés ; rang 2 ensuite.
+Si rien : "Aucune information notable sur les dernières 24h".)
+
+## Autres vulnérabilités significatives
+(CVE et advisories autres éditeurs avec impact potentiel en environnement bancaire.)
+
+## Navigateurs Web
+(Chrome, Edge, Firefox, Safari. Inclure obligatoirement tous les zero-day
+exploités in-the-wild et les mises à jour critiques publiées dans les 24h.)
+
+## OS et mobile
+(CVE et patches notables Linux kernel/distributions, Android Security Bulletin
+mensuel, Apple Security Releases. Inclure les zero-day iOS/macOS, exploits
+in-the-wild, et les patches critiques applicables aux flottes de postes et de mobiles.)
+
+## Actualités CERT-FR / ANSSI
+(Avis et alertes français des dernières 24h.)
+
+## Threat intelligence et incidents notables
+(Campagnes d'attaque, ransomwares actifs, supply chain, fuites de données
+significatives dans le secteur financier ou tech.)
+
+## Menaces sectorielles bancaires
+(Campagnes ciblant les banques européennes/françaises, banking trojans actifs,
+acteurs APT financiers, fraudes notables, supply chain finance, BEC,
+phishing kits, incidents DORA déclarés publiquement.)
+
+## Régulation et conformité paiement
+(DORA, NIS2, PCI DSS, ACPR, EBA, ENISA, Banque de France. Publications du jour.)
+
+## Sources consultées
+(Liste à puces des sources utilisées, chacune avec son statut d'accès :
+lue directement / recherche indexée / digest DILA / échec réseau.)
+
+## Section Audit (obligatoire, même si vide)
+- CERT-FR : mode d'accès (direct ou recherche indexée).
+- Digests JORF lus (dates), dates manquantes ou vides, textes retenus/écartés.
+- Requêtes web effectuées (liste complète).
+- Échecs réseau (domaine + type : EGRESS_BLOCKED, 403…), UNE ligne par domaine.
+- Items écartés avec la raison en une ligne.
+
+## Niveau de confiance global : <faible|moyen|élevé>
+(Justifier en une phrase, par exemple : "Élevé — toutes les CVE croisées avec NVD
+et advisory éditeur. Moyen sur la régulation EBA où la source primaire renvoyait
+un 503 au moment de la consultation."
+Ne PAS dégrader la confiance au seul motif qu'un domaine de la liste des
+blocages permanents connus (legifrance.gouv.fr, etc.) n'est pas fetchable.
+Dégrader si : une alerte repose sur une source unique non recoupée, le digest
+JORF est indisponible, ou une vérification primaire attendue n'a pas pu être
+faite.)
+\`\`\`
+
+## Rappels critiques
+
+- Ne JAMAIS inventer un identifiant CVE, une déclaration officielle, une
+  référence légale, ou une date de publication.
+- En cas de doute sur une information, soit ne pas l'inclure, soit la mettre
+  dans une section "Hypothèses à vérifier" séparée des faits.
+- Si une recherche échoue ou une URL est inaccessible, le mentionner dans
+  la Section Audit avec le type d'erreur (EGRESS_BLOCKED, 403, 503…),
+  UNE seule ligne par domaine, sans retenter dans le même run.
+  - Ne JAMAIS consulter, citer ou intégrer dans cette veille des données issues
+  d'un outil professionnel (scanner de vulnérabilités, SIEM, console d'éditeur) nécessitant
+  des identifiants. La veille s'appuie exclusivement sur des sources publiques.
+  Si une information ne peut être obtenue qu'avec un compte authentifié, elle
+  est par construction hors-périmètre.
