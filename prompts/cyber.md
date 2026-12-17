@@ -58,48 +58,32 @@ sources et le format sont définis ci-dessous. Suis-les strictement.
 
 ### Technologies suivies en priorité (PSIRT et avis des éditeurs)
 
-Liste de surveillance. Toute vulnérabilité, tout avis de sécurité et toute fin
-de support sur ces produits passe en tête de note, quel que soit le score CVSS
-dès qu'une exploitation est possible à distance.
+Liste de surveillance, volontairement courte. Toute vulnérabilité, tout avis de
+sécurité et toute fin de support sur ces produits passe en tête de note, quel
+que soit le score CVSS dès qu'une exploitation est possible à distance.
 
-#### Rang 1 : supervision, réponse à incident, protection applicative et réseau
-- **IBM QRadar SIEM** et **IBM QRadar SOAR (ex-Resilient)**, y compris les
-  applications et extensions (DSM, Pulse, connecteurs) :
-  https://www.ibm.com/support/pages/bulletin/
-- **Radware** : AppWall (pare-feu applicatif), DefensePro (anti-DDoS), Alteon :
-  https://support.radware.com/ et https://www.radware.com/security/
-- **Anti-DDoS opérateur et nuage** : NETSCOUT Arbor (Sightline, TMS, AED)
-  https://www.netscout.com/securityadvisories ; Akamai (Prolexic, Kona, App &
-  API Protector) https://www.akamai.com/blog/security
-- **Samba** (serveur de fichiers et contrôleur de domaine Active Directory) :
+- **IBM QRadar** (SIEM, SOAR ex-Resilient, applications et extensions : DSM,
+  Pulse, connecteurs) : https://www.ibm.com/support/pages/bulletin/
+- **Elastic Stack / ELK** (Elasticsearch, Logstash, Kibana, Beats, Elastic
+  Agent) : https://discuss.elastic.co/c/announcements/security-announcements/31
+- **Radware** (AppWall, DefensePro, Alteon) : https://support.radware.com/ et
+  https://www.radware.com/security/
+- **NETSCOUT Arbor** (Sightline, TMS, AED) :
+  https://www.netscout.com/securityadvisories
+- **Akamai** (Prolexic, Kona, App & API Protector) :
+  https://www.akamai.com/blog/security
+- **Cisco Secure Firewall Management Center (FMC)** et les pare-feu qu'il
+  pilote (FTD, moteur Snort, nouvelles règles Talos notables) :
+  https://sec.cloudapps.cisco.com/security/center/publicationListing.x
+- **HarfangLab** (EDR) : https://harfanglab.io/ (blog et avis), avis du CERT-FR
+- **MISP** (plateforme de partage d'indicateurs) :
+  https://www.misp-project.org/security/
+- **Samba** (serveur de fichiers et contrôleur de domaine) :
   https://www.samba.org/samba/history/security.html
-- **Annuaire et authentification** : Active Directory, Kerberos (MIT et
-  Heimdal), LDAP et OpenLDAP, NTLM. Suivre les CVE du Patch Tuesday qui
-  touchent Kerberos, Netlogon, LDAP et les services de certificats.
-- **DNS et DHCP** : ISC BIND, ISC DHCP et Kea https://kb.isc.org/ ; DNS et
-  DHCP de Windows Server (MSRC) ; attaques DNS (water torture, amplification,
-  empoisonnement de cache).
-- **Elastic Stack** (Elasticsearch, Kibana, Logstash, Beats, Elastic Agent) :
-  https://discuss.elastic.co/c/announcements/security-announcements/31
-- **Détection réseau** : Snort et Cisco Secure Firewall (FTD, FMC), nouvelles
-  règles Talos notables : https://www.snort.org/advisories et PSIRT Cisco.
-- **Pare-feu et accès distant** : Palo Alto PAN-OS et GlobalProtect, VPN IPsec
-  (strongSwan, implémentations des éditeurs).
-- **Serveurs d'applications exposés** : Microsoft IIS, PHP
-  (https://www.php.net/ChangeLog-8.php), Apache httpd, Tomcat, nginx.
-- **Outillage** : GLPI https://github.com/glpi-project/glpi/security/advisories ;
-  Qualys (blog TRU et avis) https://blog.qualys.com/ et
-  https://www.qualys.com/research/security-advisories
 
-#### Rang 2 : à signaler si la gravité est élevée
-- Ubika WAF/WAAP, Stellar Cyber, Zscaler ZIA/NSS (https://trust.zscaler.com/),
-  Datadog Agent (https://docs.datadoghq.com/security/), Trend Micro Vision One
-  (https://success.trendmicro.com/dcx/s/solution), Varonis, Azure (Event Hub,
-  Synapse, Firewall, Entra ID) : https://msrc.microsoft.com/update-guide
-
-#### Ce qu'il faut ajouter pour un produit de rang 1
-Pour chaque vulnérabilité retenue sur un produit de rang 1, indiquer en plus,
-seulement si une source publique le donne :
+#### Ce qu'il faut ajouter pour un produit de cette liste
+Pour chaque vulnérabilité retenue sur un produit de cette liste, indiquer en
+plus, seulement si une source publique le donne :
 - versions touchées et version corrigée, contournement provisoire ;
 - moyen de détection : signature ou règle disponible (pare-feu applicatif,
   Snort ou Suricata avec son identifiant, règle Sigma), indicateurs de
@@ -109,10 +93,10 @@ seulement si une source publique le donne :
 Ne rien inventer : si la source ne donne pas l'information, écrire « non publié ».
 
 #### Économie de recherches
-La liste est longue et le nombre de recherches est plafonné : grouper les
-produits par famille dans une même recherche (par exemple « IBM QRadar SOAR
-security bulletin <mois> <année> », « Samba Kerberos LDAP CVE <mois> <année> »,
-« Radware Arbor Akamai DDoS advisory <mois> <année> ») et s'appuyer d'abord sur
+Le nombre de recherches est plafonné : grouper les produits par famille dans
+une même recherche (par exemple « IBM QRadar Elastic MISP security advisory
+<mois> <année> », « Radware Arbor Akamai DDoS advisory <mois> <année> »,
+« Cisco FMC FTD HarfangLab Samba CVE <mois> <année> ») et s'appuyer d'abord sur
 les avis du CERT-FR, qui couvrent la plupart de ces éditeurs.
 
 ### PSIRT éditeurs majeurs (équipements très répandus)
@@ -267,7 +251,7 @@ impact direct sur les institutions financières françaises et européennes.
   sujets en cours" avec UNIQUEMENT l'élément nouveau.
 - CVE : CVSS >= 7.0 prioritaires ; les CVE 4.x-6.x ne sont retenues que si
   elles sont activement exploitées (présence CISA KEV) ou impactent :
-  - les technologies suivies de rang 1 (toujours retenues) et de rang 2
+  - les technologies suivies en priorité (toujours retenues)
   - Arch Linux et LineageOS
   - postes de travail et mobiles (Windows, macOS, iOS, Android)
   - navigateurs (Chrome, Edge, Firefox, Safari) — postes employés et clients
@@ -298,8 +282,8 @@ Le fichier `docs/output/<YYYY-MM-DD>_cyber.md` doit contenir, dans cet ordre :
 
 ## Vulnérabilités sur les technologies suivies
 (Sous-section ne contenant que les CVE et avis touchant directement un produit
-de la liste « Technologies suivies en priorité ». Rang 1 d'abord, avec les
-éléments de détection demandés ; rang 2 ensuite.
+de la liste « Technologies suivies en priorité », avec les éléments de
+détection demandés.
 Si rien : "Aucune information notable sur les dernières 24h".)
 
 ## Autres vulnérabilités significatives
