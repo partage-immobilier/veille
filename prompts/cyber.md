@@ -7,10 +7,22 @@ sources et le format sont définis ci-dessous. Suis-les strictement.
 ## Méthode
 
 0. AVANT toute recherche web :
-   a. Consulte les avis et alertes CERT-FR. Si le fetch direct de
-      cert.ssi.gouv.fr échoue (voir règles réseau), passe par la
-      recherche indexée « CERT-FR avis alerte <mois> <année> » et
-      note le mode d'accès dans l'Audit.
+   a. Lis le digest des flux officiels `digests/cyber/<AAAA-MM-JJ>.md` du jour
+      (CERT-FR alertes et avis, catalogue CISA KEV, CERT-EU, CNIL). C'est la
+      source primaire de la note : un élément du digest est confirmé sans
+      autre lecture. Règles de couverture, obligatoires :
+      - toute ALERTE CERT-FR du digest absente de docs/index.md et des notes
+        précédentes fait l'objet d'un item complet (ou d'un suivi si elle a
+        été mise à jour) ;
+      - tout AJOUT au catalogue KEV du digest absent des notes précédentes
+        est cité (identifiant CVE, éditeur, produit, date d'ajout), en item
+        complet s'il touche un produit répandu dans les administrations,
+        sinon dans un tableau récapitulatif ;
+      - les AVIS CERT-FR et CERT-EU sont filtrés selon les filtres qualité ;
+        ceux qui sont écartés sont comptés dans l'Audit.
+      Digest absent, ou flux marqué « indisponible » : le noter dans l'Audit,
+      lire directement https://www.cert.ssi.gouv.fr/alerte/ et
+      https://www.cert.ssi.gouv.fr/avis/, et abaisser la confiance globale.
    b. Lis les digests JORF du repo `digests/jorf/<AAAA-MM-JJ>.md`
       (aujourd'hui et hier — open data DILA, source primaire). Filtre
       les titres sur : sécurité, cybersécurité, numérique, données,
@@ -34,19 +46,19 @@ sources et le format sont définis ci-dessous. Suis-les strictement.
 4. Si une catégorie n'a aucune actualité notable, écrire explicitement
    "Aucune information notable sur les dernières 24h" plutôt que d'inventer.
 
-## Règles d'accès réseau (environnement Routines — impératif)
+## Règles d'accès réseau
 
-- Le proxy de sortie bloque la plupart des fetch directs
-  (`EGRESS_BLOCKED`) et certains sites renvoient HTTP 403. État
-  permanent connu : ne pas le redécouvrir à chaque run.
-- Ne JAMAIS fetcher legifrance.gouv.fr ni tout domaine signalé en échec
-  dans une note précédente.
-- Les URL des sections « Sources prioritaires » ci-dessous sont des
-  RÉFÉRENCES THÉMATIQUES : les couvrir prioritairement via la recherche
-  web indexée. Pour un domaine non encore connu comme bloqué : UNE
-  tentative de fetch maximum par domaine et par run ; échec = une ligne
-  dans l'Audit (domaine + type d'erreur), aucun retry, repli sur
-  recherche indexée avec marquage « contenu non lu directement ».
+- La veille tourne sur un serveur sans proxy de sortie : la lecture directe
+  des sources est la règle. Lire la page de l'organisme ou de l'éditeur avant
+  de citer une information qui en vient.
+- UNE tentative de lecture par URL. En cas d'échec (403, délai dépassé) : une
+  ligne dans l'Audit (domaine + type d'erreur), pas de nouvelle tentative
+  dans la même exécution, repli sur la recherche indexée avec le marquage
+  « contenu non lu directement ».
+- Un échec noté dans une note précédente n'interdit pas de réessayer : il peut
+  avoir été temporaire.
+- Seule exception : ne pas lire legifrance.gouv.fr (refus systématique des
+  robots). Les textes viennent des digests JORF du dépôt.
 
 ## Sources prioritaires à consulter
 
@@ -57,34 +69,30 @@ sources et le format sont définis ci-dessous. Suis-les strictement.
 - ANSSI actualités : https://cyber.gouv.fr/actualites
 - MITRE ATT&CK updates : https://attack.mitre.org/
 
-### Technologies suivies en priorité (PSIRT et avis des éditeurs)
+### Produits de sécurité et d'infrastructure répandus dans le secteur public
 
-Liste de surveillance, volontairement courte. Toute vulnérabilité, tout avis de
-sécurité et toute fin de support sur ces produits passe en tête de note, quel
-que soit le score CVSS dès qu'une exploitation est possible à distance.
+Toute vulnérabilité exploitable à distance, tout avis de sécurité et toute fin
+de support sur ces familles de produits passe en tête de note. La liste est
+indicative : elle couvre les familles, pas un parc particulier.
 
-- **IBM QRadar** (SIEM, SOAR ex-Resilient, applications et extensions : DSM,
-  Pulse, connecteurs) : https://www.ibm.com/support/pages/bulletin/
-- **Elastic Stack / ELK** (Elasticsearch, Logstash, Kibana, Beats, Elastic
-  Agent) : https://discuss.elastic.co/c/announcements/security-announcements/31
-- **Radware** (AppWall, DefensePro, Alteon) : https://support.radware.com/ et
-  https://www.radware.com/security/
-- **NETSCOUT Arbor** (Sightline, TMS, AED) :
-  https://www.netscout.com/securityadvisories
-- **Akamai** (Prolexic, Kona, App & API Protector) :
-  https://www.akamai.com/blog/security
-- **Cisco Secure Firewall Management Center (FMC)** et les pare-feu qu'il
-  pilote (FTD, moteur Snort, nouvelles règles Talos notables) :
-  https://sec.cloudapps.cisco.com/security/center/publicationListing.x
-- **HarfangLab** (EDR) : https://harfanglab.io/ (blog et avis), avis du CERT-FR
-- **MISP** (plateforme de partage d'indicateurs) :
-  https://www.misp-project.org/security/
-- **Samba** (serveur de fichiers et contrôleur de domaine) :
-  https://www.samba.org/samba/history/security.html
+- **Supervision et journalisation** : IBM QRadar, Splunk, Elastic Stack,
+  Microsoft Sentinel, Graylog, Wazuh.
+- **Pare-feu, VPN et accès distant** : Cisco (ASA, FTD, FMC), Fortinet,
+  Palo Alto Networks, Stormshield, Check Point, Ivanti, Citrix NetScaler.
+- **Pare-feu applicatifs et répartiteurs de charge** : F5 BIG-IP, Radware,
+  Imperva, Fortinet FortiWeb, HAProxy, NGINX.
+- **Protection anti-DDoS et diffusion de contenu** : NETSCOUT Arbor, Akamai,
+  Cloudflare.
+- **Protection des postes et serveurs** : Microsoft Defender, HarfangLab,
+  CrowdStrike, SentinelOne, Tehtris, Trend Micro.
+- **Annuaire, fichiers et messagerie** : Active Directory, Samba, Exchange,
+  Zimbra.
+- **Partage de renseignement et réponse** : MISP, OpenCTI, TheHive.
+- **Virtualisation et sauvegarde** : VMware, Proxmox, Veeam.
 
-#### Ce qu'il faut ajouter pour un produit de cette liste
-Pour chaque vulnérabilité retenue sur un produit de cette liste, indiquer en
-plus, seulement si une source publique le donne :
+#### Ce qu'il faut ajouter pour un produit de ces familles
+Pour chaque vulnérabilité retenue, indiquer en plus, seulement si une source
+publique le donne :
 - versions touchées et version corrigée, contournement provisoire ;
 - moyen de détection : signature ou règle disponible (pare-feu applicatif,
   Snort ou Suricata avec son identifiant, règle Sigma), indicateurs de
@@ -94,11 +102,10 @@ plus, seulement si une source publique le donne :
 Ne rien inventer : si la source ne donne pas l'information, écrire « non publié ».
 
 #### Économie de recherches
-Le nombre de recherches est plafonné : grouper les produits par famille dans
-une même recherche (par exemple « IBM QRadar Elastic MISP security advisory
-<mois> <année> », « Radware Arbor Akamai DDoS advisory <mois> <année> »,
-« Cisco FMC FTD HarfangLab Samba CVE <mois> <année> ») et s'appuyer d'abord sur
-les avis du CERT-FR, qui couvrent la plupart de ces éditeurs.
+Le digest des flux officiels couvre déjà la plupart de ces éditeurs par les
+avis du CERT-FR : ne lancer une recherche par famille que pour compléter un
+élément du digest (versions, détection, exploitation), en lisant le bulletin
+de l'éditeur.
 
 ### PSIRT éditeurs majeurs (équipements très répandus)
 - Cisco PSIRT : https://sec.cloudapps.cisco.com/security/center/publicationListing.x
@@ -174,12 +181,27 @@ d'attaque critique (postes de travail et clients web).
 - CVE liées aux extensions / Web Store malveillantes.
 - CISA KEV catalog inclusions concernant Chrome, Edge, Firefox.
   
-### Threat intelligence et actualité technique
-- BleepingComputer : https://www.bleepingcomputer.com/
-- The Hacker News (filtrer le marketing) : https://thehackernews.com/
-- Mandiant / Google TIG : https://cloud.google.com/blog/topics/threat-intelligence
-- Krebs on Security : https://krebsonsecurity.com/
-- SANS Internet Storm Center : https://isc.sans.edu/
+### Renseignement sur la menace et actualité technique : trois niveaux
+
+**Niveau 1, citables seuls** : organismes officiels (CERT-FR, ANSSI, CISA, NVD,
+CERT-EU, ENISA, CNIL, centres nationaux étrangers), bulletins des éditeurs,
+équipes de recherche qui publient leurs propres travaux (Google Threat
+Intelligence, Microsoft Threat Intelligence, Cisco Talos, Unit 42, Sekoia,
+Rapid7, watchTowr, Project Zero), SANS Internet Storm Center.
+
+**Niveau 2, presse spécialisée, à recouper pour toute affirmation forte**
+(exploitation en cours, attribution, nombre de victimes) : BleepingComputer,
+The Record, SecurityWeek, The Register, Help Net Security, Dark Reading,
+Krebs on Security, Ars Technica, Next, LeMagIT, Le Monde Informatique,
+ZDNet France, Acteurs publics, Banque des Territoires (Localtis), Maire-info,
+La Gazette des communes.
+
+**Niveau 3, découverte uniquement, jamais cité comme source** : agrégateurs et
+sites qui reformulent les bulletins (pages de fiches CVE générées
+automatiquement, miroirs d'avis, blogs de reprise, forums, réseaux sociaux).
+Un sujet trouvé par ce canal n'est retenu que si une source de niveau 1 ou 2
+le confirme, et c'est cette source qui est citée. Un domaine inconnu est
+traité comme du niveau 3.
 
 ### Cybermenaces sur l'administration française et les collectivités
 
@@ -261,7 +283,7 @@ direct sur les services publics numériques français.
   sujets en cours" avec UNIQUEMENT l'élément nouveau.
 - CVE : CVSS >= 7.0 prioritaires ; les CVE 4.x-6.x ne sont retenues que si
   elles sont activement exploitées (présence CISA KEV) ou impactent :
-  - les technologies suivies en priorité (toujours retenues)
+  - les produits de sécurité et d'infrastructure listés plus haut (toujours retenus)
   - Arch Linux et LineageOS
   - postes de travail et mobiles (Windows, macOS, iOS, Android)
   - navigateurs (Chrome, Edge, Firefox, Safari) — postes des agents et
@@ -290,9 +312,9 @@ Le fichier `docs/output/<YYYY-MM-DD>_cyber.md` doit contenir, dans cet ordre :
 ## Résumé exécutif
 - (3 bullets maximum, les éléments les plus critiques de la journée)
 
-## Vulnérabilités sur les technologies suivies
+## Vulnérabilités sur les produits de sécurité et d'infrastructure
 (Sous-section ne contenant que les CVE et avis touchant directement un produit
-de la liste « Technologies suivies en priorité », avec les éléments de
+des familles « Produits de sécurité et d'infrastructure », avec les éléments de
 détection demandés.
 Si rien : "Aucune information notable sur les dernières 24h".)
 
@@ -330,22 +352,31 @@ publics, doctrine cloud de l'État, CNIL, ANSSI, DINUM, ENISA. Publications du j
 lue directement / recherche indexée / digest DILA / échec réseau.)
 
 ## Section Audit (obligatoire, même si vide)
-- CERT-FR : mode d'accès (direct ou recherche indexée).
+- Digest des flux officiels : date lu, flux indisponibles, nombre d'alertes CERT-FR et d'ajouts KEV du digest et nombre repris dans la note, avis écartés (nombre et motif).
 - Digests JORF lus (dates), dates manquantes ou vides, textes retenus/écartés.
 - Requêtes web effectuées (liste complète).
-- Échecs réseau (domaine + type : EGRESS_BLOCKED, 403…), UNE ligne par domaine.
+- Échecs réseau (domaine + type : 403, délai dépassé…), UNE ligne par domaine.
 - Items écartés avec la raison en une ligne.
 
 ## Niveau de confiance global : <faible|moyen|élevé>
-(Justifier en une phrase, par exemple : "Élevé — toutes les CVE croisées avec NVD
-et advisory éditeur. Moyen sur la régulation ENISA où la source primaire renvoyait
-un 503 au moment de la consultation."
-Ne PAS dégrader la confiance au seul motif qu'un domaine de la liste des
-blocages permanents connus (legifrance.gouv.fr, etc.) n'est pas fetchable.
-Dégrader si : une alerte repose sur une source unique non recoupée, le digest
-JORF est indisponible, ou une vérification primaire attendue n'a pas pu être
-faite.)
+(Règle de calcul, à appliquer telle quelle, puis justifier en une phrase avec
+les décomptes :
+- élevé : le digest des flux officiels a été lu sans flux indisponible, et
+  chaque item hors digest repose sur une source de niveau 1 lue directement ;
+- moyen : au moins un item repose sur une source de niveau 2, ou sur une source
+  non lue directement ;
+- faible : digest absent ou flux CERT-FR indisponible, ou un item du résumé
+  exécutif repose sur une source unique non recoupée.)
 \`\`\`
+
+## Confiance par item (obligatoire)
+
+Chaque item se termine par une ligne « Confiance : élevée / moyenne / faible »
+suivie du motif : élevée = source de niveau 1 lue (digest ou lecture directe) ;
+moyenne = source de niveau 2, ou niveau 1 non lue directement ; faible = source
+unique non recoupée. Un item de confiance faible ne figure pas dans le résumé
+exécutif, sauf s'il vise une administration française, et il y est alors
+signalé comme non confirmé.
 
 ## Rappels critiques
 
@@ -354,7 +385,7 @@ faite.)
 - En cas de doute sur une information, soit ne pas l'inclure, soit la mettre
   dans une section "Hypothèses à vérifier" séparée des faits.
 - Si une recherche échoue ou une URL est inaccessible, le mentionner dans
-  la Section Audit avec le type d'erreur (EGRESS_BLOCKED, 403, 503…),
+  la Section Audit avec le type d'erreur (403, 503, délai dépassé…),
   UNE seule ligne par domaine, sans retenter dans le même run.
   - Ne JAMAIS consulter, citer ou intégrer dans cette veille des données issues
   d'un outil professionnel (scanner de vulnérabilités, SIEM, console d'éditeur) nécessitant

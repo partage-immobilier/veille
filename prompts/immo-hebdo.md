@@ -35,12 +35,9 @@ les règles réseau et Pappers).
 
 ## Règles d'accès réseau
 
-Celles de `prompts/immo.md` s'appliquent : proxy de sortie bloquant la
-plupart des fetch directs (`EGRESS_BLOCKED`), liste de domaines à ne
-jamais tenter (legifrance.gouv.fr, iedom.fr, kohenavocats.fr/.com,
-monimmeuble.com, pap.fr,
-consultations-publiques.developpement-durable.gouv.fr), une tentative
-maximum par domaine et par run, échec = une ligne d'audit sans retry.
+Celles de `prompts/immo.md` s'appliquent : lecture directe des sources, une
+tentative par URL, échec = une ligne d'audit sans nouvelle tentative, pas de
+lecture de legifrance.gouv.fr (les textes viennent des digests JORF).
 
 ## Structure de la note (obligatoire)
 

@@ -63,21 +63,24 @@ Priorise les actualités à impact direct sur ces structures et opérations.
 6. Si une catégorie n'a rien de notable : "Aucune information notable sur les
    dernières 24h".
 
-## Règles d'accès réseau (environnement Routines — impératif)
+## Règles d'accès réseau
 
-- Le proxy de sortie bloque la plupart des fetch directs
-  (`EGRESS_BLOCKED`) et certains sites renvoient HTTP 403. État
-  permanent connu : ne pas le redécouvrir à chaque run.
-- Ne JAMAIS fetcher directement : legifrance.gouv.fr,
-  kohenavocats.fr/.com, ni tout domaine signalé en échec dans une note
-  précédente. Ne pas retenter Légifrance « pour vérifier » : chaque
-  tentative est du temps perdu et du bruit dans la note.
-- Les URL des « Sources prioritaires » ci-dessous sont des RÉFÉRENCES
-  THÉMATIQUES à couvrir via la recherche web indexée, pas des cibles de
-  fetch. Pour un domaine non encore connu comme bloqué : UNE tentative
-  de fetch maximum par domaine et par run ; échec = une ligne dans
-  l'Audit, aucun retry, repli sur recherche indexée avec marquage
+- La veille tourne sur un serveur sans proxy de sortie : la lecture directe
+  des sources est la règle. Lire la page de l'organisme ou de l'éditeur avant
+  de citer une information qui en vient.
+- UNE tentative de lecture par URL. En cas d'échec (403, délai dépassé) : une
+  ligne dans l'Audit (domaine + type d'erreur), pas de nouvelle tentative
+  dans la même exécution, repli sur la recherche indexée avec le marquage
   « contenu non lu directement ».
+- Un échec noté dans une note précédente n'interdit pas de réessayer : il peut
+  avoir été temporaire.
+- Seule exception : ne pas lire legifrance.gouv.fr (refus systématique des
+  robots). Les textes viennent des digests JORF du dépôt.
+
+- BOFiP, Cour de cassation, Conseil d'État, impots.gouv.fr, service-public :
+  à lire directement quand un item s'y rapporte. Un commentaire de cabinet ou
+  de presse ne remplace pas la lecture du texte, de la décision ou du
+  commentaire administratif.
 
 ## Sources prioritaires à consulter
 

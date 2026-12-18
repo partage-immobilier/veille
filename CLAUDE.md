@@ -16,26 +16,28 @@ client ou d'employeur, aucune information tirée d'un outil professionnel.
    URL Légifrance SANS fetcher cette URL.
 3. Pour chaque info : URL + date de publication.
 4. Format Markdown compatible Logseq et MkDocs.
-5. Honnêteté : niveau de confiance (faible/moyen/élevé), séparer faits /
-   interprétations / hypothèses. Ne PAS dégrader la confiance au seul motif
-   qu'un domaine de la liste des blocages permanents (ci-dessous) n'est pas
-   fetchable : c'est l'état normal de l'environnement. Dégrader si : digest
-   JORF indisponible, source unique non recoupée, ou vérification primaire
-   attendue impossible (ex. BOFiP, non couvert par les digests).
+5. Honnêteté : séparer faits / interprétations / hypothèses. Confiance par
+   item : élevée si la source primaire a été lue (digest du dépôt ou lecture
+   directe), moyenne si l'item repose sur la presse spécialisée ou sur une
+   source non lue directement, faible si la source est unique et non
+   recoupée. Le niveau global est « élevé » seulement si tous les items du
+   résumé exécutif sont de confiance élevée, « faible » si un digest attendu
+   manque ou si un item du résumé est de confiance faible, « moyen » sinon.
 6. Ignorer marketing, rumeurs, recyclage d'articles anciens.
 
 ## Accès réseau (règles globales, toutes veilles)
-- Le proxy de sortie de l'environnement bloque la plupart des fetch directs
-  (`EGRESS_BLOCKED`) ; certains sites renvoient HTTP 403 (anti-bot). État
-  permanent connu : ne pas le redécouvrir à chaque run.
-- Ne JAMAIS fetcher directement : legifrance.gouv.fr, iedom.fr,
-  kohenavocats.fr/.com, monimmeuble.com, pap.fr,
-  consultations-publiques.developpement-durable.gouv.fr, ni tout domaine
-  signalé en échec dans une note précédente.
-- Pour tout autre domaine : UNE tentative de fetch maximum par domaine et
-  par run. Échec → une ligne dans la Section Audit (domaine + type
-  d'erreur), aucun retry, repli sur recherche indexée avec le marquage
+
+- La veille tourne sur un serveur sans proxy de sortie : la lecture directe
+  des sources est la règle. Lire la page de l'organisme ou de l'éditeur avant
+  de citer une information qui en vient.
+- UNE tentative de lecture par URL. En cas d'échec (403, délai dépassé) : une
+  ligne dans l'Audit (domaine + type d'erreur), pas de nouvelle tentative
+  dans la même exécution, repli sur la recherche indexée avec le marquage
   « contenu non lu directement ».
+- Un échec noté dans une note précédente n'interdit pas de réessayer : il peut
+  avoir été temporaire.
+- Seule exception : ne pas lire legifrance.gouv.fr (refus systématique des
+  robots). Les textes viennent des digests JORF du dépôt.
 
 ## Connecteur Pappers (règle globale, crédits payants et limités)
 - Usage réservé à la vérification de sociétés NOMMÉMENT identifiées
@@ -56,11 +58,13 @@ client ou d'employeur, aucune information tirée d'un outil professionnel.
    disponibles ; si un prompt mentionne une branche, une Pull Request ou le
    connecteur Pappers, ignorer cette étape et le noter dans l'Audit.
 
-## Environnement d'exécution
-Les veilles tournent sur un serveur, sans le proxy de sortie des anciennes
-routines : un fetch direct peut réussir là où les prompts annoncent un
-blocage. La règle reste la même : une tentative par domaine et par run, jamais
-les domaines de la liste « ne jamais fetcher », échec noté dans l'Audit.
+## Digests du dépôt (sources primaires)
+- `digests/jorf/<date>.md` : sommaire du Journal officiel (open data DILA).
+- `digests/cyber/<date>.md` : flux officiels CERT-FR (alertes, avis), CISA KEV,
+  CERT-EU et CNIL, généré juste avant la veille cyber.
+Un élément présent dans un digest est confirmé en source primaire. Après la
+rédaction, un contrôle automatique compare la note cyber au digest et ajoute
+en fin de note les alertes CERT-FR et les ajouts KEV qui n'y figurent pas.
 
 ## Déduplication anti-doublons (étape obligatoire)
 
@@ -126,8 +130,6 @@ du <YYYY-MM-DD>)". Si rien à signaler, omettre cette section entièrement.)
 - Inventer une CVE, une référence légale, une déclaration officielle.
 - Écrire ailleurs que dans `docs/output/`.
 - Modifier `CLAUDE.md`, `prompts/`, `scripts/`, `.github/`, `mkdocs.base.yml`,
-  `digests/` (les digests JORF sont générés par la GitHub Action, en
-  lecture seule pour les routines).
+  `digests/` (générés par des scripts, en lecture seule pour les veilles).
 - Modifier les anciennes notes dans `docs/output/`.
-- Fetcher un domaine de la liste des blocages permanents (section
-  « Accès réseau »), ou retenter un fetch échoué dans le même run.
+- Retenter dans la même exécution une lecture qui vient d'échouer.

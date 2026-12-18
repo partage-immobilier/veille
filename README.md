@@ -17,6 +17,7 @@ Notes de veille rédigées chaque jour à partir de sources officielles, avec le
 1. Des routines planifiées lisent une consigne dans `prompts/`, font leurs recherches et écrivent une note dans `docs/output/<date>_<thème>.md`.
 2. Chaque note arrive par une demande de fusion, fusionnée automatiquement si elle ne touche que des notes (`.github/workflows/automerge-veille.yml`).
 3. `scripts/jorf_digest.py` produit le sommaire du Journal officiel, source primaire pour les textes français.
+   `scripts/flux_digest.py` fait de même pour le cyber à partir des flux officiels (CERT-FR, CISA KEV, CERT-EU, CNIL) : la note cyber part de ce digest, et un contrôle automatique lui ajoute les alertes et les ajouts KEV qu'elle n'aurait pas cités.
 4. `scripts/build_site.py` range les notes par thème, année et mois, puis MkDocs Material construit le site publié par GitHub Pages (`.github/workflows/site.yml`).
 
 ## Limites

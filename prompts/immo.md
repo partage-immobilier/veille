@@ -51,22 +51,24 @@ Priorise les actualités qui ont un impact direct sur ces régimes et structures
 5. Si une catégorie n'a aucune actualité notable, écrire explicitement
    "Aucune information notable sur les dernières 24h".
 
-## Règles d'accès réseau (environnement Routines — impératif)
+## Règles d'accès réseau
 
-- Le proxy de sortie de l'environnement bloque la plupart des fetch
-  directs (`EGRESS_BLOCKED`) et certains sites renvoient HTTP 403
-  (anti-bot). C'est un état permanent connu : ne pas le redécouvrir à
-  chaque run.
-- Ne JAMAIS fetcher directement (échecs systématiques documentés) :
-  legifrance.gouv.fr, iedom.fr, kohenavocats.fr/.com, monimmeuble.com,
-  pap.fr, consultations-publiques.developpement-durable.gouv.fr, ni
-  tout domaine signalé en échec dans une note précédente.
-- Les URL listées dans « Sources prioritaires » ci-dessous sont des
-  RÉFÉRENCES THÉMATIQUES à couvrir via la recherche web indexée, pas
-  des cibles de fetch. Pour tout domaine hors liste interdite : UNE
-  tentative de fetch maximum par domaine et par run ; en cas d'échec,
-  une ligne dans l'Audit (domaine + type d'erreur), aucun retry, repli
-  sur recherche indexée avec le marquage « contenu non lu directement ».
+- La veille tourne sur un serveur sans proxy de sortie : la lecture directe
+  des sources est la règle. Lire la page de l'organisme ou de l'éditeur avant
+  de citer une information qui en vient.
+- UNE tentative de lecture par URL. En cas d'échec (403, délai dépassé) : une
+  ligne dans l'Audit (domaine + type d'erreur), pas de nouvelle tentative
+  dans la même exécution, repli sur la recherche indexée avec le marquage
+  « contenu non lu directement ».
+- Un échec noté dans une note précédente n'interdit pas de réessayer : il peut
+  avoir été temporaire.
+- Seule exception : ne pas lire legifrance.gouv.fr (refus systématique des
+  robots). Les textes viennent des digests JORF du dépôt.
+
+- BOFiP, Cour de cassation, Conseil d'État, impots.gouv.fr, service-public :
+  à lire directement quand un item s'y rapporte. Un commentaire de cabinet ou
+  de presse ne remplace pas la lecture du texte, de la décision ou du
+  commentaire administratif.
 
 ## Sources prioritaires à consulter
 
@@ -240,7 +242,7 @@ En fin de rapport, liste :
   recherche indexée / lue directement / échec réseau) et la date du
   dernier item vu sur chacune ;
 - les requêtes web effectuées ;
-- les échecs réseau (domaine + type : EGRESS_BLOCKED, 403…), UNE seule
+- les échecs réseau (domaine + type : 403…), UNE seule
   ligne par domaine ;
 - l'usage Pappers (appels effectués ou raison de non-usage) ;
 - les items écartés avec la raison en une ligne.
