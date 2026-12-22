@@ -43,7 +43,7 @@ client ou d'employeur, aucune information tirée d'un outil professionnel.
 - Usage réservé à la vérification de sociétés NOMMÉMENT identifiées
   (statuts, dirigeants, bénéficiaires effectifs). Maximum 2 appels par run.
 - `recherche-textes-loi` est INTERDIT dans toutes les routines (remplacé
-  par les digests JORF pour les textes, et la recherche indexée pour BOFiP).
+  par les digests JORF pour les textes, et le digest fiscal pour le BOFiP).
 - Échec pour crédits insuffisants : une ligne dans l'Audit, aucun retry.
 
 ## Workflow à chaque exécution
@@ -60,9 +60,19 @@ client ou d'employeur, aucune information tirée d'un outil professionnel.
 
 ## Digests du dépôt (sources primaires)
 - `digests/jorf/<date>.md` : sommaire du Journal officiel (open data DILA).
-- `digests/cyber/<date>.md` : flux officiels CERT-FR (alertes, avis), CISA KEV,
-  CERT-EU et CNIL, généré juste avant la veille cyber.
-Un élément présent dans un digest est confirmé en source primaire. Après la
+- `digests/cyber/<date>.md` : CERT-FR (alertes, avis, menaces et incidents),
+  CISA KEV avec scores EPSS, base européenne EUVD, CERT-EU, CNIL, Comité
+  européen de la protection des données, bulletins d'éditeurs, presse
+  spécialisée ; généré juste avant la veille cyber.
+- `digests/fiscal/<date>.md` : actualités BOFiP-Impôts, ministère de
+  l'économie, Sénat, Assemblée nationale, Banque centrale européenne ;
+  généré avant les veilles immo et sociétés.
+- `digests/ia/<date>.md` : versions des outils, annonces des éditeurs de
+  modèles, sécurité de l'IA ; généré avant la veille IA hebdomadaire.
+Chaque section d'un digest indique son niveau. Un élément de niveau 1 est
+confirmé en source primaire ; un élément de niveau 2 est une analyse reconnue ;
+un élément de niveau 3 (presse) est un signal à recouper, jamais un fait
+établi à lui seul. Après la
 rédaction, un contrôle automatique compare la note cyber au digest et ajoute
 en fin de note les alertes CERT-FR et les ajouts KEV qui n'y figurent pas.
 

@@ -8,9 +8,17 @@ sources et le format sont définis ci-dessous. Suis-les strictement.
 
 0. AVANT toute recherche web :
    a. Lis le digest des flux officiels `digests/cyber/<AAAA-MM-JJ>.md` du jour
-      (CERT-FR alertes et avis, catalogue CISA KEV, CERT-EU, CNIL). C'est la
-      source primaire de la note : un élément du digest est confirmé sans
-      autre lecture. Règles de couverture, obligatoires :
+      (CERT-FR alertes, avis, menaces et incidents ; catalogue CISA KEV avec
+      scores EPSS ; base européenne EUVD ; CERT-EU ; CNIL ; Comité européen
+      de la protection des données ; bulletins Fortinet, Palo Alto, Cisco,
+      Ivanti ; presse spécialisée). Chaque section du digest indique son
+      niveau. Un élément de NIVEAU 1 est confirmé en source primaire sans
+      autre lecture. Un élément de NIVEAU 3 (presse) n'est qu'un signal : il
+      n'entre dans la note que recoupé par une source de niveau 1 ou 2, sinon
+      il va en « signaux faibles » avec une confiance faible.
+      Le score EPSS sert à hiérarchiser les ajouts KEV (le citer quand il
+      est donné) ; un élément EUVD absent du KEV est signalé comme tel.
+      Règles de couverture, obligatoires :
       - toute ALERTE CERT-FR du digest absente de docs/index.md et des notes
         précédentes fait l'objet d'un item complet (ou d'un suivi si elle a
         été mise à jour) ;
@@ -20,7 +28,7 @@ sources et le format sont définis ci-dessous. Suis-les strictement.
         sinon dans un tableau récapitulatif ;
       - les AVIS CERT-FR et CERT-EU sont filtrés selon les filtres qualité ;
         ceux qui sont écartés sont comptés dans l'Audit.
-      Digest absent, ou flux marqué « indisponible » : le noter dans l'Audit,
+      Digest absent, ou flux de niveau 1 marqué « indisponible » : le noter dans l'Audit,
       lire directement https://www.cert.ssi.gouv.fr/alerte/ et
       https://www.cert.ssi.gouv.fr/avis/, et abaisser la confiance globale.
    b. Lis les digests JORF du repo `digests/jorf/<AAAA-MM-JJ>.md`

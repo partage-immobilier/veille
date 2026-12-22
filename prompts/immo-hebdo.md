@@ -24,8 +24,12 @@ les règles réseau et Pappers).
    <mois> <année> », « réforme bail <année> », « BOFiP actualité
    <mois> », « fiscalité immobilière <mois> <année> », « Cour de
    cassation troisième chambre civile bail <mois> <année> », plus
-   toute requête ciblée sur les sujets en cours. BOFiP n'est pas
-   couvert par le digest : recherche indexée uniquement.
+   toute requête ciblée sur les sujets en cours.
+   **Balayage des digests fiscaux** : lire aussi les fichiers
+   `digests/fiscal/<AAAA-MM-JJ>.md` disponibles sur la fenêtre (actualités
+   BOFiP, Sénat, Assemblée nationale, Banque centrale européenne, lus par
+   script). Toute actualité BOFiP du périmètre absente des notes
+   quotidiennes = candidat « item manqué ».
 4. **Connecteur « Données immobilières France »** pour les jeux de
    données nouveaux pertinents.
 5. **Connecteur Pappers** : mêmes règles strictes que `immo.md`

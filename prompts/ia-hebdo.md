@@ -73,6 +73,15 @@ Règles absolues :
    Nouveauté = absence de l'index, jamais un critère d'âge seul. Fenêtre :
    14 derniers jours. Un item déjà indexé (y compris par la veille cyber)
    n'est repris qu'en « Suivi » si une évolution vérifiable intervient.
+   Lire ensuite le digest `digests/ia/<AAAA-MM-JJ>.md` du jour (versions
+   de Claude Code, llama.cpp, Ollama et Open WebUI ; annonces d'OpenAI,
+   Google DeepMind et Mistral ; Hugging Face, Simon Willison, Trail of
+   Bits, Embrace The Red, OWASP ; flux lus par script sur 7 à 14 jours).
+   Chaque section indique son niveau : niveau 1 = source primaire (T1),
+   niveau 2 = analyse reconnue (T2). Partir de ce digest pour choisir les
+   sujets, et réserver les recherches à ce qu'il ne couvre pas (Anthropic
+   n'a pas de flux : ses annonces restent sur recherche) et aux
+   recoupements. Digest absent : le noter dans l'Audit.
 2. Recherches web indexées : 20 maximum, numérotées dans l'Audit, en
    français ET en anglais, datées (<mois> <année>). Répartition indicative :
    8 sécurité, 6 modèles et outils, 6 IA appliquée. Exemples :

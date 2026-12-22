@@ -28,8 +28,18 @@ Priorise les actualités à impact direct sur ces structures et opérations.
    blanchiment, commercial, commerce, entreprise, guichet, enregistrement.
    Un texte trouvé est confirmé en source primaire : le citer avec son
    NOR et son URL Légifrance SANS fetcher cette URL. Digest absent ou
-   vide : le noter dans l'Audit et continuer. BOFiP n'est PAS couvert
-   par les digests : la doctrine fiscale reste sur recherche indexée.
+   vide : le noter dans l'Audit et continuer.
+   Lis ensuite le digest `digests/fiscal/<AAAA-MM-JJ>.md` du jour
+   (actualités BOFiP-Impôts, ministère de l'économie, textes et rapports
+   du Sénat, documents de l'Assemblée nationale, communiqués de la Banque
+   centrale européenne ; flux lus par script, niveau 1). Une actualité
+   BOFiP du digest est confirmée en source primaire : la citer avec son
+   identifiant ACTU et son URL, sans autre lecture si le titre suffit ;
+   ne lire la page BOFiP que pour un item retenu dont le contenu doit
+   être détaillé. Toute actualité BOFiP du digest qui touche le périmètre
+   et qui est absente des notes précédentes doit être traitée ou comptée
+   comme écartée dans l'Audit. Digest absent ou flux « indisponible » :
+   le noter dans l'Audit et revenir à la recherche indexée pour le BOFiP.
 1. Effectue des recherches web ciblées par catégorie (max 12 recherches au total).
 2. Utilise le connecteur "Pappers" UNIQUEMENT pour vérifier des éléments
    factuels sur des sociétés NOMMÉMENT identifiées dans l'actualité

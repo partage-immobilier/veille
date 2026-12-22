@@ -31,6 +31,17 @@ Priorise les actualités qui ont un impact direct sur ces régimes et structures
    Complète par des recherches web indexées sur service-public.fr /
    entreprendre.service-public.gouv.fr et anil.org (ne PAS fetcher ces
    sites directement).
+   Lis ensuite le digest `digests/fiscal/<AAAA-MM-JJ>.md` du jour
+   (actualités BOFiP-Impôts, ministère de l'économie, textes et rapports
+   du Sénat, documents de l'Assemblée nationale, communiqués de la Banque
+   centrale européenne ; flux lus par script, niveau 1). Une actualité
+   BOFiP du digest est confirmée en source primaire : la citer avec son
+   identifiant ACTU et son URL, sans autre lecture si le titre suffit ;
+   ne lire la page BOFiP que pour un item retenu dont le contenu doit
+   être détaillé. Toute actualité BOFiP du digest qui touche le périmètre
+   et qui est absente des notes précédentes doit être traitée ou comptée
+   comme écartée dans l'Audit. Digest absent ou flux « indisponible » :
+   le noter dans l'Audit et revenir à la recherche indexée pour le BOFiP.
 1. Effectue des recherches web ciblées par catégorie (max 12 recherches au total).
 2. Utilise les connecteurs disponibles :
    - "Données immobilières France" pour les dernières publications data.gouv.fr
@@ -254,4 +265,4 @@ legifrance.gouv.fr ou un autre domaine de la liste interdite n'est pas
 fetchable : c'est l'état permanent connu de l'environnement. Dégrader la
 confiance si : digest JORF indisponible sur la fenêtre, affirmation
 reposant sur une source unique non recoupée, ou vérification primaire
-attendue impossible (ex. BOFiP, non couvert par les digests).
+attendue impossible (ex. digest fiscal indisponible, décision de justice non lue).
