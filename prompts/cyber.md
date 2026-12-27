@@ -18,6 +18,12 @@ sources et le format sont définis ci-dessous. Suis-les strictement.
       il va en « signaux faibles » avec une confiance faible.
       Le score EPSS sert à hiérarchiser les ajouts KEV (le citer quand il
       est donné) ; un élément EUVD absent du KEV est signalé comme tel.
+      La section « Scores CVSS (base NVD) » du digest donne le score, la
+      version, le vecteur et l'origine du score pour les CVE du digest :
+      reprends-les tels quels, sans relire nvd.nist.gov (la page ne se lit
+      pas par l'outil). Indique « score d'un tiers, non revu par la NVD »
+      quand l'origine le dit. Une CVE absente de cette section ou « non
+      noté » est écrite « CVSS non relevé », jamais avec un score supposé.
       Règles de couverture, obligatoires :
       - toute ALERTE CERT-FR du digest absente de docs/index.md et des notes
         précédentes fait l'objet d'un item complet (ou d'un suivi si elle a

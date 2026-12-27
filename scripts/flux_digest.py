@@ -4,6 +4,7 @@
 Thèmes (option --theme) :
   - cyber  : CERT-FR (alertes, avis, menaces et incidents), CERT-EU, CNIL, CEPD,
              Cybermalveillance, CISA KEV et scores EPSS, base européenne EUVD,
+             scores CVSS de la base NVD pour les CVE du digest,
              bulletins d'éditeurs, presse spécialisée
   - fiscal : BOFiP (actualités), ministère de l'économie, Sénat, Assemblée
              nationale, Banque centrale européenne
@@ -28,6 +29,7 @@ import html
 import json
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -85,6 +87,9 @@ EUVD = "https://euvdservices.enisa.europa.eu/api/exploitedvulnerabilities"
 EPSS = "https://api.first.org/data/v1/epss?cve="
 KEV = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 KEV_JOURS = 7
+NVD = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+NVD_MAXI = 25     # CVE interrogées par digest
+NVD_PAUSE = 6.5   # secondes entre deux requêtes : l'API publique admet 5 requêtes par 30 secondes sans clé
 PAT_CVE = re.compile(r"CVE-\d{4}-\d{4,7}")
 PAT_REF = re.compile(r"CERTFR-\d{4}-(?:ALE|AVI)-\d+")
 
@@ -182,6 +187,33 @@ def epss(cves: list[str]) -> dict[str, tuple[str, str]]:
     return {d["cve"]: (d.get("epss", ""), d.get("percentile", "")) for d in j.get("data", [])}
 
 
+def cvss(cve: str) -> dict | None:
+    """Score CVSS d'une CVE dans la base NVD : le score attribué par la NVD s'il existe, sinon celui d'un tiers
+    (éditeur, CISA) ; à origine égale, la version CVSS la plus récente. None si la CVE est inconnue de la base."""
+    j = json.loads(lire(f"{NVD}?cveId={cve}"))
+    if not j.get("vulnerabilities"):
+        return None
+    c = j["vulnerabilities"][0]["cve"]
+    notes = []
+    for cle, L in (c.get("metrics") or {}).items():
+        if not cle.startswith("cvssMetricV"):
+            continue
+        for m in L:
+            d = m.get("cvssData") or {}
+            if d.get("baseScore") is None:
+                continue
+            # vecteur 4.0 : les composantes laissées à « non défini » (:X) alourdissent sans rien dire
+            vecteur = "/".join(p for p in str(d.get("vectorString", "")).split("/") if not p.endswith(":X"))
+            notes.append((m.get("source") == "nvd@nist.gov", str(d.get("version", "")), d["baseScore"],
+                          d.get("baseSeverity") or m.get("baseSeverity") or "", vecteur))
+    statut = c.get("vulnStatus", "")
+    if not notes:
+        return {"statut": statut}
+    primaire, version, score, severite, vecteur = max(notes, key=lambda n: (n[0], n[1]))
+    return {"statut": statut, "version": version, "score": score, "severite": severite, "vecteur": vecteur,
+            "origine": "NVD" if primaire else "tiers (éditeur ou CISA), non revu par la NVD"}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--theme", choices=sorted(THEMES), default="cyber")
@@ -266,6 +298,43 @@ def main() -> None:
         except Exception as e:
             echecs.append("ENISA EUVD")
             S += [f"**Flux indisponible** : {type(e).__name__}. À couvrir par recherche.", ""]
+
+    if a.theme == "cyber":
+        # Scores CVSS : ajouts KEV d'abord, puis les CVE citées par les flux, dans l'ordre du digest.
+        # La page web de la NVD ne se lit pas par script (elle renvoie l'accueil) : l'API, elle, répond.
+        cves = list(dict.fromkeys([v["cveID"] for v in L] + PAT_CVE.findall("\n".join(S))))
+        S += ["## Scores CVSS (base NVD)", "",
+              f"Source : {NVD} (niveau 1). CVE couvertes : ajouts KEV puis CVE citées plus haut, {NVD_MAXI} au plus.", ""]
+        lignes, pannes = [], 0
+        for i, c in enumerate(cves[:NVD_MAXI]):
+            if i:
+                time.sleep(NVD_PAUSE)
+            try:
+                n = cvss(c)
+            except Exception:
+                pannes += 1
+                if pannes >= 3:   # API indisponible : inutile d'insister
+                    break
+                continue
+            lien = f"[{c}](https://nvd.nist.gov/vuln/detail/{c})"
+            if n is None:
+                lignes.append(f"| {lien} | absente de la base | | | | |")
+            elif "score" not in n:
+                lignes.append(f"| {lien} | non noté | | | | {n['statut']} |")
+            else:
+                lignes.append(f"| {lien} | {n['score']} ({n['severite']}) | {n['version']} | `{n['vecteur']}` | "
+                              f"{n['origine']} | {n['statut']} |")
+        if lignes:
+            S += ["| CVE | Score CVSS | Version | Vecteur | Origine du score | Statut NVD |", "|---|---|---|---|---|---|"] + lignes
+            if len(cves) > NVD_MAXI:
+                S.append(f"\n{len(cves) - NVD_MAXI} autre(s) CVE du digest non interrogée(s) (plafond de {NVD_MAXI}).")
+        elif cves:
+            S.append("**Flux indisponible**. Scores à relever autrement, ou à signaler comme non relevés.")
+        else:
+            S.append("Aucune CVE dans le digest.")
+        if pannes:
+            echecs.append(f"NVD ({pannes} requête(s))")
+        S.append("")
 
     S += ["## État de la collecte", "", f"- Éléments collectés : {total}",
           f"- Flux en échec : {', '.join(echecs) if echecs else 'aucun'}", ""]
