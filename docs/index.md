@@ -1,3 +1,4 @@
+- [2026-12-31 — Cyber](output/2026-12-31_cyber.md)
 - [2026-12-30 — Sociétés](output/2026-12-30_societes.md)
 - [2026-12-30 — Immo](output/2026-12-30_immo.md)
 - [2026-12-30 — Cyber](output/2026-12-30_cyber.md)
